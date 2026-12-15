@@ -177,6 +177,12 @@ public class UIManager : MonoBehaviour
     // Grouped symbols share a paytable, so each block uses its first symbol.
     private static readonly int[] InfoPageMultiplierSymbolIds = { 4, 3, 2, 1, 0, 8, 7, 6, 5 }; // server ids: Pickaxe, Ace, King, Queen, Jack, Red, Orange, Green, Blue (live-game info layout)
 
+    [Header("Gemstone Free Games")]
+    [Tooltip("Gemstone Galore bonus presentation (picks, free games mode, congratulations). Leave empty for the old Jack-O'-Lantern screens.")]
+    [SerializeField] private GemstoneBonusUI gemstoneBonus;
+    [Tooltip("Gold digit sprites used for the Congratulations amount.")]
+    [SerializeField] private TMP_SpriteAsset winAmountSpriteAsset;
+
     [Header("Free Games Feature Panel")]
     [SerializeField] private GameObject freeGamesFeaturePanel;
     [SerializeField] private GameObject freeGamesStartPanel;
@@ -1390,6 +1396,16 @@ public class UIManager : MonoBehaviour
         if (freeGamesBrokenGlass) freeGamesBrokenGlass.SetActive(rootActive && endActive);
         if (landscapeGreyFilm) landscapeGreyFilm.SetActive(false);
         if (portraitGreyFilm) portraitGreyFilm.SetActive(false);
+
+        if (gemstoneBonus != null)
+        {
+            // Gemstone uses its own board, picks and free games look instead of the old Start/End art.
+            if (freeGamesStartPanel) freeGamesStartPanel.SetActive(false);
+            if (freeGamesBrokenGlass) freeGamesBrokenGlass.SetActive(false);
+            if (freeGamesBlackFilm) freeGamesBlackFilm.SetActive(false);
+            gemstoneBonus.SetFreeGamesMode(rootActive && (midActive || endActive), CurrentFreeGamesMultiplier());
+            if (!(rootActive && endActive)) gemstoneBonus.HideCongrats();
+        }
     }
 
     private void UpdateFreeGamesMidPresentation(bool rootActive, bool midActive)
@@ -1468,7 +1484,7 @@ public class UIManager : MonoBehaviour
             return;
         }
 
-        SetFreeGamesPanelState(true, true, false, false);
+        SetFreeGamesPanelState(true, gemstoneBonus == null, false, false);
         Debug.Log($"[FreeGames] Showing Start panel with {spinsAwarded} awarded spins.");
 
         // Keep Spin as a disabled status button during the announcement.
@@ -1479,7 +1495,28 @@ public class UIManager : MonoBehaviour
 
         UpdateFreeGamesRemainingSprite(spinsAwarded);
         UpdateBalanceDisplay();
-        BeginFreeGamesStartAnnouncement();
+        if (gemstoneBonus != null)
+        {
+            gemstoneBonus.SetCounter(0, spinsAwarded);
+            gemstoneBonus.PlayIntro(spinsAwarded, CurrentFreeGamesMultiplier(), OnGemstoneIntroFinished);
+        }
+        else
+        {
+            BeginFreeGamesStartAnnouncement();
+        }
+    }
+
+    private int CurrentFreeGamesMultiplier()
+    {
+        double multiplier = gameManager?.CurrentFreeGamesState?.multiplier ?? 1;
+        return Mathf.Max(1, Mathf.RoundToInt((float)multiplier));
+    }
+
+    // Gemstone: after the Bonus Game board and the picks, show free games mode with START.
+    private void OnGemstoneIntroFinished()
+    {
+        if (!isFreeGamesFeatureActive || isFreeGamesEndScreenActive || pendingFreeSpins <= 0) return;
+        ShowFreeGamesMidAwaitingStart();
     }
 
     internal void OnFreeSpinsRetriggered(int spinsAwarded)
@@ -1508,7 +1545,7 @@ public class UIManager : MonoBehaviour
 
         // Preserve the held balance, cumulative WIN, feature awards, and all
         // previously played free-game totals. Only switch the visible state.
-        SetFreeGamesPanelState(true, true, false, false);
+        SetFreeGamesPanelState(true, gemstoneBonus == null, false, false);
         Debug.Log($"[FreeGames] Retriggered {spinsAwarded} more games. Showing Start panel again.");
 
         // Retriggers use the same disabled Spin during their announcement.
@@ -1519,7 +1556,10 @@ public class UIManager : MonoBehaviour
         // Do not reveal the server's increased remaining count yet. It is
         // applied by ContinueFreeSpinsSequence after the player presses Start.
         UpdateBalanceDisplay();
-        BeginFreeGamesStartAnnouncement();
+        if (gemstoneBonus != null)
+            gemstoneBonus.PlayRetrigger(spinsAwarded, OnGemstoneIntroFinished);
+        else
+            BeginFreeGamesStartAnnouncement();
     }
 
     private void BeginFreeGamesStartAnnouncement()
@@ -1684,6 +1724,12 @@ public class UIManager : MonoBehaviour
             ?? (freeSpinWin + freeGamesFeatureWin));
         double totalWin = System.Math.Max(0, state?.totalWin ?? (gameWin + featureWin));
         SetFreeGamesEndAmounts(0, 0, 0);
+        if (gemstoneBonus != null)
+        {
+            // Congratulations board shows what the free games paid.
+            gemstoneBonus.ShowCongrats(featureWin, freeGamesAmountCountDuration * 3f,
+                winAmountSpriteAsset, OnFreeGamesTakeButtonClicked);
+        }
 
         if (freeGamesAmountTween != null) freeGamesAmountTween.Kill();
         float amountDuration = Mathf.Max(0.01f, freeGamesAmountCountDuration);
@@ -1839,6 +1885,8 @@ public class UIManager : MonoBehaviour
             ? gameManager.freeSpinsRemaining
             : Mathf.Max(0, totalFreeSpinsAwarded - playedSpins);
         UpdateFreeGamesRemainingSprite(remaining);
+        if (gemstoneBonus != null)
+            gemstoneBonus.SetCounter(Mathf.Max(0, totalFreeSpinsAwarded - remaining), totalFreeSpinsAwarded);
     }
 
     private void UpdateFreeGamesRemainingSprite(int remaining)

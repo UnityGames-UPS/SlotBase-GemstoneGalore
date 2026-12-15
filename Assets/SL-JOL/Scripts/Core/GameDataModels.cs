@@ -179,6 +179,24 @@ public class ServerPayload
 
     [JsonProperty("scatterWin")]
     private double GemstoneScatterWin { set { if (value > 0) scatterWin = value; } }
+
+    // Gemstone Galore server format for the free games feature.
+    [JsonProperty("freeGame")]
+    public GemstoneFreeGame gemstoneFreeGame;
+}
+
+[Serializable]
+public class GemstoneFreeGame
+{
+    public bool isFreeSpin;
+    public int freeSpinsRemaining;
+    public double freeGameMultiplier = 1;
+    public bool triggered;
+    public bool retriggered;
+    public int spinsAwarded;
+    public Newtonsoft.Json.Linq.JToken pick;
+    public string pickPhase;
+    public int pickSlotCount;
 }
 
 [Serializable]
@@ -545,6 +563,9 @@ public static class InitDataConverter
             throw new ArgumentException("Spin response is missing payload data.");
         }
 
+        if (serverResponse.payload.freeGames == null && serverResponse.payload.gemstoneFreeGame != null)
+            serverResponse.payload.freeGames = ConvertGemstoneFreeGame(serverResponse.payload.gemstoneFreeGame);
+
         double winAmount = serverResponse.payload.winAmount;
         double newBalance = serverResponse.player?.balance
             ?? serverResponse.payload.outBalance
@@ -608,6 +629,53 @@ public static class InitDataConverter
         };
 
         return result;
+    }
+
+    // Gemstone Galore: total games in the current free games session (first award + retriggers).
+    private static int gemstoneSessionTotal;
+
+    // Maps the Gemstone "freeGame" block onto the free games state the game already understands.
+    // Plain base-game spins return null, so the normal flow is unchanged.
+    private static ServerFreeGamesState ConvertGemstoneFreeGame(GemstoneFreeGame g)
+    {
+        bool retriggered = g.retriggered || (g.triggered && (g.isFreeSpin || gemstoneSessionTotal > 0));
+        bool triggered = g.triggered && !retriggered;
+        bool inSession = triggered || retriggered || g.isFreeSpin || g.freeSpinsRemaining > 0;
+        if (!inSession)
+        {
+            gemstoneSessionTotal = 0;
+            return null;
+        }
+
+        int awarded = Math.Max(0, g.spinsAwarded);
+        if (triggered)
+        {
+            if (awarded == 0) awarded = Math.Max(0, g.freeSpinsRemaining);
+            gemstoneSessionTotal = awarded;
+            UnityEngine.Debug.Log($"[FreeGames] Gemstone trigger: {JsonConvert.SerializeObject(g)}");
+            if (awarded == 0)
+                UnityEngine.Debug.LogError("[FreeGames] Server triggered free games but sent 0 games. It may expect a pick request first.");
+        }
+        else if (retriggered)
+        {
+            gemstoneSessionTotal += awarded;
+            UnityEngine.Debug.Log($"[FreeGames] Gemstone retrigger: {JsonConvert.SerializeObject(g)}");
+        }
+
+        bool completed = g.isFreeSpin && g.freeSpinsRemaining <= 0 && !g.triggered;
+        var state = new ServerFreeGamesState
+        {
+            triggered = triggered,
+            retriggered = retriggered,
+            active = !completed,
+            isCompleted = completed,
+            spinsRemaining = triggered ? Math.Max(g.freeSpinsRemaining, awarded) : Math.Max(0, g.freeSpinsRemaining),
+            totalSpins = Math.Max(gemstoneSessionTotal, Math.Max(0, g.freeSpinsRemaining)),
+            multiplier = g.freeGameMultiplier > 0 ? g.freeGameMultiplier : 1
+        };
+
+        if (completed) gemstoneSessionTotal = 0;
+        return state;
     }
 
     private static FreeSpinData ConvertFreeSpinData(ServerPayload payload)

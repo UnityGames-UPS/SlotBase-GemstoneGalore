@@ -378,7 +378,8 @@ public static class GemstoneGridTool
             logo.anchoredPosition = new Vector2(0f, 211f);
             logo.sizeDelta = new Vector2(440f, 440f);
             var gemsSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/SL-JOL/Art/Gemstone/logo_gems.png");
-            Transform gems = slotObject.Find("LogoGems");
+            Transform gems = slotObject.Find("LogoGems") ?? logo.Find("LogoGems");
+            bool gemsInsideLogo = gems != null && gems.parent == logo;
             if (gems == null && gemsSprite != null)
             {
                 var go = new GameObject("LogoGems", typeof(RectTransform), typeof(Image));
@@ -392,7 +393,8 @@ public static class GemstoneGridTool
                 var img = gems.GetComponent<Image>();
                 img.sprite = gemsSprite; img.preserveAspect = true; img.raycastTarget = false;
                 var gt = gems as RectTransform;
-                gt.anchoredPosition = new Vector2(0f, 310f);
+                // Inside GameLogo (after Build Free Games UI) the position is relative to the logo.
+                gt.anchoredPosition = gemsInsideLogo ? new Vector2(0f, 99f) : new Vector2(0f, 310f);
                 gt.sizeDelta = new Vector2(250f, 250f);
             }
             else log.Add("logo_gems.png not found");
