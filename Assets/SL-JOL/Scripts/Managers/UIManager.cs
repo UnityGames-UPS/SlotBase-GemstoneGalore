@@ -172,9 +172,10 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TMP_Text ruleSymbol8Text;
     [SerializeField] private TMP_Text ruleSymbol9Text;
 
-    // Mummy; Goblin/Vampire/Werewolf; A/K; Q/J; 10/9; Scatter.
+    // Gemstone Galore info page blocks (ruleSymbol0Text..ruleSymbol8Text):
+    // Red gem, Orange gem, Green gem, Blue gem, Hammer, A, K/Q (same pays), J, Scatter.
     // Grouped symbols share a paytable, so each block uses its first symbol.
-    private static readonly int[] InfoPageMultiplierSymbolIds = { 2, 3, 6, 8, 10, 1 };
+    private static readonly int[] InfoPageMultiplierSymbolIds = { 8, 7, 6, 5, 4, 3, 2, 0, 10 }; // server ids: Red, Orange, Green, Blue, Pickaxe, Ace, King(+Queen), Jack, Scatter
 
     [Header("Free Games Feature Panel")]
     [SerializeField] private GameObject freeGamesFeaturePanel;

@@ -9,10 +9,12 @@ using Spine.Unity;
 public class SlotView : MonoBehaviour
 {
     private const int ScatterCountForAnticipation = 2;
-    private const int VisibleRowCount = 4;
-    private const float ReelStartY = 783f;
-    private const float ReelResetY = 783f;
-    private const float ReelEndY = -774f;
+    // Gemstone Galore: 5x3 grid. Reel positions match Gemstone > Convert To 3 Rows
+    // (rows of 231 to match the Gemstone frame; strip images 9..11 are the visible rows).
+    private const int VisibleRowCount = 3;
+    private const float ReelStartY = 877.5f;    // Gemstone > Match Live Layout: rows of 195 (x1.0853 on screen)
+    private const float ReelResetY = 877.5f;
+    private const float ReelEndY = -877.5f;
     private const float LandingStartOffset = 350f;
     private const float LandingDuration = 0.25f;
     private const float NormalStopSpacing = 0.2f;
@@ -42,18 +44,19 @@ public class SlotView : MonoBehaviour
     private Sprite[] winBoxFrames;
 
     [Header("Symbol Sprites - Assign by Name")]
-    [FormerlySerializedAs("spriteLantern"), SerializeField] private Sprite symbolWildSprite;       // ID: 0
-    [FormerlySerializedAs("spriteHammer"), SerializeField] private Sprite symbolScatterSprite;    // ID: 1
-    [SerializeField] private Sprite symbolMummySprite;       // ID: 2
-    [SerializeField] private Sprite symbolGoblinSprite;      // ID: 3
-    [SerializeField] private Sprite symbolVampireSprite;     // ID: 4
-    [SerializeField] private Sprite symbolWerewolfSprite;    // ID: 5
-    [SerializeField] private Sprite symbolASprite;           // ID: 6
-    [SerializeField] private Sprite symbolKSprite;           // ID: 7
-    [SerializeField] private Sprite symbolQSprite;           // ID: 8
-    [SerializeField] private Sprite symbolJSprite;           // ID: 9
-    [SerializeField] private Sprite symbolTenSprite;         // ID: 10
-    [SerializeField] private Sprite symbolNineSprite;        // ID: 11
+    // Gemstone Galore: box N = server symbol id N (checked against the server init data).
+    [FormerlySerializedAs("symbolWildSprite"), FormerlySerializedAs("spriteLantern"), SerializeField] private Sprite symbol00JackSprite;
+    [FormerlySerializedAs("symbolScatterSprite"), FormerlySerializedAs("spriteHammer"), SerializeField] private Sprite symbol01QueenSprite;
+    [FormerlySerializedAs("symbolMummySprite"), SerializeField] private Sprite symbol02KingSprite;
+    [FormerlySerializedAs("symbolGoblinSprite"), SerializeField] private Sprite symbol03AceSprite;
+    [FormerlySerializedAs("symbolVampireSprite"), SerializeField] private Sprite symbol04PickaxeSprite;
+    [FormerlySerializedAs("symbolWerewolfSprite"), SerializeField] private Sprite symbol05BlueGemSprite;
+    [FormerlySerializedAs("symbolASprite"), SerializeField] private Sprite symbol06GreenGemSprite;
+    [FormerlySerializedAs("symbolKSprite"), SerializeField] private Sprite symbol07OrangeGemSprite;
+    [FormerlySerializedAs("symbolQSprite"), SerializeField] private Sprite symbol08RedGemSprite;
+    [FormerlySerializedAs("symbolJSprite"), SerializeField] private Sprite symbol09WildSprite;
+    [FormerlySerializedAs("symbolTenSprite"), SerializeField] private Sprite symbol10ScatterSprite;
+    [FormerlySerializedAs("symbolNineSprite"), SerializeField] private Sprite symbol11BonusSprite;
 
     // Internal array built from named sprites
     private Sprite[] symbolSprites;
@@ -558,18 +561,18 @@ public class SlotView : MonoBehaviour
     {
         // Build the symbol sprite array from named sprite fields
         symbolSprites = new Sprite[12];
-        symbolSprites[0] = symbolWildSprite;
-        symbolSprites[1] = symbolScatterSprite;
-        symbolSprites[2] = symbolMummySprite;
-        symbolSprites[3] = symbolGoblinSprite;
-        symbolSprites[4] = symbolVampireSprite;
-        symbolSprites[5] = symbolWerewolfSprite;
-        symbolSprites[6] = symbolASprite;
-        symbolSprites[7] = symbolKSprite;
-        symbolSprites[8] = symbolQSprite;
-        symbolSprites[9] = symbolJSprite;
-        symbolSprites[10] = symbolTenSprite;
-        symbolSprites[11] = symbolNineSprite;
+        symbolSprites[0] = symbol00JackSprite;
+        symbolSprites[1] = symbol01QueenSprite;
+        symbolSprites[2] = symbol02KingSprite;
+        symbolSprites[3] = symbol03AceSprite;
+        symbolSprites[4] = symbol04PickaxeSprite;
+        symbolSprites[5] = symbol05BlueGemSprite;
+        symbolSprites[6] = symbol06GreenGemSprite;
+        symbolSprites[7] = symbol07OrangeGemSprite;
+        symbolSprites[8] = symbol08RedGemSprite;
+        symbolSprites[9] = symbol09WildSprite;
+        symbolSprites[10] = symbol10ScatterSprite;
+        symbolSprites[11] = symbol11BonusSprite;
 
         // Validate
         for (int i = 0; i < symbolSprites.Length; i++)
