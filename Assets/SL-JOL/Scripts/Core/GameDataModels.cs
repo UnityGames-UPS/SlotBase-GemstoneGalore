@@ -172,6 +172,22 @@ public class ServerPayload
     public int freeSpinsAwarded;
     public ServerFreeGamesState freeGames;
     public double globalMultiplier = 1;
+
+    // Gemstone Galore server format: "wins" instead of "lineWins", "scatterWin" instead of "scatterWinAmount".
+    [JsonProperty("wins")]
+    public List<GemstoneLineWin> gemstoneWins;
+
+    [JsonProperty("scatterWin")]
+    private double GemstoneScatterWin { set { if (value > 0) scatterWin = value; } }
+}
+
+[Serializable]
+public class GemstoneLineWin
+{
+    public int line;               // 0-based payline index
+    public List<string> symbols;   // all 5 symbol ids on the payline
+    public double amount;
+    public bool usedWild;
 }
 
 [Serializable]
@@ -534,7 +550,10 @@ public static class InitDataConverter
             ?? serverResponse.payload.outBalance
             ?? CalculateNewBalance(currentBalance, winAmount);
         List<List<int>> resultMatrix = ConvertMatrix(serverResponse.matrix, gameConfig);
-        List<WinLine> winLines = ConvertWinningLines(serverResponse.payload.lineWins, gameConfig);
+        List<ServerLineWin> serverLineWins = serverResponse.payload.lineWins;
+        if ((serverLineWins == null || serverLineWins.Count == 0) && serverResponse.payload.gemstoneWins != null)
+            serverLineWins = ConvertGemstoneWins(serverResponse.payload.gemstoneWins, gameConfig);
+        List<WinLine> winLines = ConvertWinningLines(serverLineWins, gameConfig);
         int scatterCount = CountSymbol(resultMatrix, gameConfig?.scatterSymbolId ?? 1);
         FreeSpinData freeSpinData = ConvertFreeSpinData(serverResponse.payload);
         bool isFreeSpinTriggered = freeSpinData != null && freeSpinData.isTriggered;
@@ -671,6 +690,41 @@ public static class InitDataConverter
             matrix.Add(column);
         }
         return matrix;
+    }
+
+    // Gemstone Galore: server sends the payline index and its 5 symbols. Work out which
+    // positions won (left to right, same symbol or Wild) so the win boxes and lines can be shown.
+    private static List<ServerLineWin> ConvertGemstoneWins(List<GemstoneLineWin> wins, GameConfig gameConfig)
+    {
+        var result = new List<ServerLineWin>();
+        var paylines = gameConfig?.paylines;
+        int wildId = gameConfig?.wildSymbolId ?? -1;
+        foreach (var win in wins)
+        {
+            if (win?.symbols == null || paylines == null || win.line < 0 || win.line >= paylines.Count) continue;
+            var pattern = paylines[win.line];
+            var ids = win.symbols.Select(x => int.TryParse(x, out int v) ? v : -1).ToList();
+
+            int baseId = ids.FirstOrDefault(id => id != wildId);
+            if (ids.All(id => id == wildId)) baseId = wildId;
+
+            int count = 0;
+            while (count < ids.Count && count < pattern.Count && (ids[count] == baseId || ids[count] == wildId)) count++;
+
+            var positions = new List<ServerLineWinPosition>();
+            for (int col = 0; col < count; col++)
+                positions.Add(new ServerLineWinPosition { position = new List<int> { pattern[col], col } });
+
+            result.Add(new ServerLineWin
+            {
+                lineIndex = win.line,
+                positions = positions,
+                symbolId = baseId.ToString(),
+                payout = win.amount,
+                matchCount = count
+            });
+        }
+        return result;
     }
 
     private static List<WinLine> ConvertWinningLines(List<ServerLineWin> serverLineWins, GameConfig gameConfig)
