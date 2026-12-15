@@ -667,7 +667,7 @@ public static class InitDataConverter
         {
             triggered = triggered,
             retriggered = retriggered,
-            active = !completed,
+            active = !completed && !triggered, // on the trigger spin the session has not started yet (picks come first)
             isCompleted = completed,
             spinsRemaining = triggered ? Math.Max(g.freeSpinsRemaining, awarded) : Math.Max(0, g.freeSpinsRemaining),
             totalSpins = Math.Max(gemstoneSessionTotal, Math.Max(0, g.freeSpinsRemaining)),

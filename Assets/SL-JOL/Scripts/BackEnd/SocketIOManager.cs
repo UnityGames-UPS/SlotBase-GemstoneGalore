@@ -605,6 +605,18 @@ public class SocketIOManager : MonoBehaviour
   {
     Debug.Log($"[SocketIO] Spin request: betIndex={betIndex}, isFreeSpin={isFreeSpin}");
 
+#if UNITY_EDITOR
+    // Editor test hook: if Assets/Editor/GemstoneTestSpins.cs exists and a test is armed,
+    // use its made-up result instead of the server. Does nothing if that file is deleted.
+    var testSpins = Type.GetType("GemstoneTestSpins, Assembly-CSharp-Editor");
+    var takePending = testSpins?.GetMethod("TakePending");
+    if (takePending?.Invoke(null, new object[] { isFreeSpin, betIndex }) is string fakeResult)
+    {
+      StartCoroutine(DeliverTestResult(fakeResult));
+      return;
+    }
+#endif
+
     var request = new SpinRequest
     {
       type = "SPIN",
@@ -619,6 +631,14 @@ public class SocketIOManager : MonoBehaviour
     gameSocket.Emit("request", json);
   }
 
+
+#if UNITY_EDITOR
+  private IEnumerator DeliverTestResult(string json)
+  {
+    yield return new WaitForSeconds(0.6f);
+    OnResultReceived(json);
+  }
+#endif
 
   #endregion
 

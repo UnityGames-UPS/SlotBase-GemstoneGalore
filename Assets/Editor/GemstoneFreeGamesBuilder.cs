@@ -79,8 +79,9 @@ public static class GemstoneFreeGamesBuilder
         }
 
         // Rays + board (Bonus Game / Congratulations).
-        var rays = NewImage(rootRt, "Rays", Sprite(Art + "rays.png"), new Vector2(0f, 10f), new Vector2(2200f, 1660f));
-        rays.color = new Color(1f, 1f, 1f, 0.45f); rays.preserveAspect = false;
+        // Round rays texture, larger than the screen diagonal, so no edge shows while it turns.
+        var rays = NewImage(rootRt, "Rays", Sprite(Art + "rays.png"), new Vector2(0f, 10f), new Vector2(2400f, 2400f));
+        rays.color = new Color(1f, 1f, 1f, 0.6f); rays.preserveAspect = false;
         var board = NewImage(rootRt, "Board", Sprite(Art + "bonus_board.png"), new Vector2(0f, 0f), new Vector2(846f, 607f));
         board.raycastTarget = true;
         var boardButton = board.gameObject.AddComponent<Button>(); boardButton.transition = Selectable.Transition.None;
@@ -140,6 +141,15 @@ public static class GemstoneFreeGamesBuilder
         so.FindProperty("freeGamesHud").objectReferenceValue = hud;
         so.FindProperty("bannerText").objectReferenceValue = banner;
         SetList(so.FindProperty("badgeTexts"), badgeTexts.ConvertAll(x => (Object)x));
+
+        // Payline drawn on top of the glowing win boxes, like the live game.
+        var winlineT = slotBG.Find("SlotObject/Winline");
+        var winboxT = slotBG.Find("SlotObject/Winbox");
+        if (winlineT && winboxT && winlineT.GetSiblingIndex() < winboxT.GetSiblingIndex())
+        {
+            Undo.RecordObject(winlineT, "Winline above Winbox");
+            winlineT.SetSiblingIndex(winboxT.GetSiblingIndex());
+        }
 
         // Live game order: jackpot band < logo gems < logo text.
         // Logo and gems stay in SlotObject (OCController moves the logo for portrait), and the
