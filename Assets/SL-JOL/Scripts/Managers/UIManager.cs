@@ -175,7 +175,7 @@ public class UIManager : MonoBehaviour
     // Gemstone Galore info page blocks (ruleSymbol0Text..ruleSymbol8Text):
     // Red gem, Orange gem, Green gem, Blue gem, Hammer, A, K/Q (same pays), J, Scatter.
     // Grouped symbols share a paytable, so each block uses its first symbol.
-    private static readonly int[] InfoPageMultiplierSymbolIds = { 8, 7, 6, 5, 4, 3, 2, 0, 10 }; // server ids: Red, Orange, Green, Blue, Pickaxe, Ace, King(+Queen), Jack, Scatter
+    private static readonly int[] InfoPageMultiplierSymbolIds = { 4, 3, 2, 1, 0, 8, 7, 6, 5 }; // server ids: Pickaxe, Ace, King, Queen, Jack, Red, Orange, Green, Blue (live-game info layout)
 
     [Header("Free Games Feature Panel")]
     [SerializeField] private GameObject freeGamesFeaturePanel;
@@ -2148,7 +2148,7 @@ public class UIManager : MonoBehaviour
 
         return Regex.Replace(
             formattedText,
-            @"(?m)^([ \t]*)([2-5])([xX][ \t]+)([-+]?(?:\d+(?:\.\d*)?|\.\d+))",
+            @"(?m)^([ \t]*)([2-5])((?:[xX][ \t]+)|(?:<pos=[\d.]+%>))([-+]?(?:\d+(?:\.\d*)?|\.\d+))",
             match =>
             {
                 int matches = int.Parse(

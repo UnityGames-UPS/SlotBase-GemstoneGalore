@@ -133,6 +133,15 @@ public class SlotView : MonoBehaviour
     [Tooltip("Delay before starting an individual symbol win animation.")]
     [SerializeField] private float winLineBoxToAnimationDelay = 0.05f;
 
+    [Header("Gemstone Win Presentation")]
+    [Tooltip("Gemstone reference shows no payline art, only glow boxes. Turn on to draw the Line1..Line20 art again.")]
+    [SerializeField] private bool showWinLineArt = false;
+    [Tooltip("Colour multiplied onto symbols that are not part of the current win.")]
+    [SerializeField] private Color nonWinningSymbolTint = new Color(0.35f, 0.35f, 0.35f, 1f);
+    [Tooltip("Seconds for the line win amount to count up from 0.")]
+    [SerializeField, Min(0f)] private float winAmountCountDuration = 0.6f;
+    private bool symbolsDimmed;
+
     [Header("Symbol Info Card")]
     [SerializeField] private SymbolInfoCard symbolInfoCard;
 
@@ -1406,6 +1415,8 @@ public class SlotView : MonoBehaviour
             activeFlatIndices.Add(flatIndex);
         }
 
+        DimSymbolsExcept(activePositions);
+
         // Activate every position before advancing the shared clock so all
         // symbols and WinBoxes begin on the same rendered frame.
         for (int index = 0; index < activeAnims.Count; index++)
@@ -1517,12 +1528,17 @@ public class SlotView : MonoBehaviour
 
         // Server lineIndex is zero-based, matching Line1 through Line40 in this list.
         int lineIndex = winLine.lineId;
-        if (lineIndex >= 0 && lineIndex < winLineObjects.Count && winLineObjects[lineIndex] != null)
+        if (showWinLineArt && lineIndex >= 0 && lineIndex < winLineObjects.Count && winLineObjects[lineIndex] != null)
         {
             winLineObjects[lineIndex].SetActive(true);
         }
 
-        int amountRow = GetWinAmountRow(winLine);
+        // Gemstone: the amount sits on the last (right-most) winning symbol of the line.
+        int lastFlat = winLine.positions[0];
+        foreach (int flat in winLine.positions)
+            if (flat % 5 > lastFlat % 5) lastFlat = flat;
+        int amountRow = Mathf.Clamp(lastFlat / 5, 0, VisibleRowCount - 1);
+        int amountColumn = lastFlat % 5;
         TMPro.TMP_Text amountText = amountRow switch
         {
             0 => winAmountTopText,
@@ -1533,27 +1549,80 @@ public class SlotView : MonoBehaviour
 
         if (amountText != null)
         {
-            string amount = winLine.winAmount.ToString(
-                "0.###",
-                System.Globalization.CultureInfo.InvariantCulture);
-
-            var builder = new System.Text.StringBuilder(amount.Length * 11);
-
-            foreach (char character in amount)
-            {
-                if (character >= '0' && character <= '9')
-                    builder.Append("<sprite=").Append(character - '0').Append('>');
-                else if (character == '.')
-                    builder.Append("<sprite=10>");
-            }
-
             if (amountText.spriteAsset == null && winAmountTopText != null)
                 amountText.spriteAsset = winAmountTopText.spriteAsset;
 
             amountText.richText = true;
-            amountText.text = builder.ToString();
+            RectTransform amountRect = amountText.rectTransform;
+            amountRect.anchoredPosition = new Vector2(WinAmountColumnX[amountColumn], amountRect.anchoredPosition.y);
+            double target = winLine.winAmount;
+            int decimals = CountDecimals(target);
+            amountText.text = ToSpriteDigits(0, decimals);
             amountText.gameObject.SetActive(true);
+
+            // Gemstone: count up from 0 with a pop, like the reference.
+            TMPro.TMP_Text textRef = amountText;
+            Tween count = DOTween.To(() => 0d, v => textRef.text = ToSpriteDigits(v, decimals), target, winAmountCountDuration)
+                .SetEase(Ease.OutQuad)
+                .OnComplete(() => textRef.text = ToSpriteDigits(target, decimals));
+            winTweens.Add(count);
+            AnimateTextScaleAppear(amountText.transform, 1.25f, 0.18f, 0.12f);
         }
+    }
+
+    // Centre x of each reel inside SlotObject/Winamounts (matches the 5 reel columns).
+    private static readonly float[] WinAmountColumnX = { -490.2f, -245.1f, 0f, 245.1f, 490.2f };
+
+    private static int CountDecimals(double value)
+    {
+        string text = value.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
+        int dot = text.IndexOf('.');
+        return dot < 0 ? 0 : text.Length - dot - 1;
+    }
+
+    private static string ToSpriteDigits(double value, int decimals)
+    {
+        string amount = value.ToString("F" + decimals, System.Globalization.CultureInfo.InvariantCulture);
+        var builder = new System.Text.StringBuilder(amount.Length * 11);
+        foreach (char character in amount)
+        {
+            if (character >= '0' && character <= '9')
+                builder.Append("<sprite=").Append(character - '0').Append('>');
+            else if (character == '.')
+                builder.Append("<sprite=10>");
+        }
+        return builder.ToString();
+    }
+
+    // Gemstone: grey out every visible symbol that is not part of the current win.
+    private void DimSymbolsExcept(List<Vector2Int> winningPositions)
+    {
+        var keep = new HashSet<Vector2Int>(winningPositions ?? new List<Vector2Int>());
+        for (int col = 0; col < 5; col++)
+        {
+            for (int row = 0; row < VisibleRowCount; row++)
+            {
+                Image image = GetNormalResultImage(col, row);
+                if (image == null) continue;
+                Color tint = keep.Contains(new Vector2Int(col, row)) ? Color.white : nonWinningSymbolTint;
+                image.color = new Color(tint.r, tint.g, tint.b, image.color.a);
+            }
+        }
+        symbolsDimmed = true;
+    }
+
+    private void UndimAllSymbols()
+    {
+        if (!symbolsDimmed) return;
+        for (int col = 0; col < 5; col++)
+        {
+            for (int row = 0; row < VisibleRowCount; row++)
+            {
+                Image image = GetNormalResultImage(col, row);
+                if (image != null) image.color = new Color(1f, 1f, 1f, image.color.a);
+            }
+        }
+        symbolsDimmed = false;
     }
 
     private int GetWinAmountRow(WinLine winLine)
@@ -1673,6 +1742,7 @@ public class SlotView : MonoBehaviour
         }
 
         StopAnimationOverlays();
+        UndimAllSymbols();
 
         HideAllWinLineTexts();
         HideWinLinePresentation();
