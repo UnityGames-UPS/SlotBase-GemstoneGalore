@@ -22410,10 +22410,10 @@ RectTransform:
   - {fileID: 460680267}
   m_Father: {fileID: 360998097}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -815}
-  m_SizeDelta: {x: 1080, y: 290}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 0}
+  m_AnchoredPosition: {x: 0, y: 145}
+  m_SizeDelta: {x: 0, y: 290}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &683628158
 MonoBehaviour:
@@ -38379,6 +38379,7 @@ MonoBehaviour:
   - {fileID: 1390618900}
   - {fileID: 18037864}
   enablePingDebug: 0
+  focusTimeoutEnabled: 1
 --- !u!4 &1236468291
 Transform:
   m_ObjectHideFlags: 0

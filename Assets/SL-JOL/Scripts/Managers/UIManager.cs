@@ -2168,6 +2168,7 @@ public class UIManager : MonoBehaviour
 
         if (gameManager.gameConfig.symbols == null) return;
 
+        double betPerLine = gameManager.currentBetAmount > 0 ? gameManager.currentBetAmount : 1.0;
         int multiplierBlockCount = Mathf.Min(InfoPageMultiplierSymbolIds.Length, multiplierTexts.Length);
         for (int i = 0; i < multiplierBlockCount; i++)
         {
@@ -2180,14 +2181,16 @@ public class UIManager : MonoBehaviour
             if (symbol == null || symbol.multipliers == null || symbol.multipliers.Count == 0)
                 continue;
 
+            // Paytable shows the payout for the current bet per line, so it follows bet changes.
             multiplierText.text = ReplaceInfoPageMultiplierValues(
                 multiplierText.text,
-                symbol);
+                symbol,
+                betPerLine);
         }
     }
 
     private static string ReplaceInfoPageMultiplierValues(
-        string formattedText, SymbolInfo symbol)
+        string formattedText, SymbolInfo symbol, double betPerLine)
     {
         if (string.IsNullOrEmpty(formattedText) ||
             symbol?.multipliers == null ||
@@ -2207,8 +2210,8 @@ public class UIManager : MonoBehaviour
                 if (index < 0 || index >= symbol.multipliers.Count)
                     return match.Value;
 
-                string value = symbol.multipliers[index]
-                    .ToString("0.###", CultureInfo.InvariantCulture);
+                string value = (symbol.multipliers[index] * betPerLine)
+                    .ToString("0.##", CultureInfo.InvariantCulture);
 
                 return match.Groups[1].Value +
                        match.Groups[2].Value +

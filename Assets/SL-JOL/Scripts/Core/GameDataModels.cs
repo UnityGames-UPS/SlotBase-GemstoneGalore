@@ -126,6 +126,7 @@ public class ServerSymbolInfo
     public int id;
     public string name;
     public List<double> multiplier;
+    public List<double> scatterMultiplier;
     public string description;
 }
 
@@ -344,6 +345,7 @@ public class SymbolInfo
     public string name;
     public string description;
     public List<double> multipliers;
+    public List<double> scatterMultipliers;
     public bool isWild;
     public bool isScatter;
     public int minMatch;
@@ -530,6 +532,9 @@ public static class InitDataConverter
                 name = symbolName,
                 description = serverSymbol.description,
                 multipliers = reversedMultipliers,
+                scatterMultipliers = serverSymbol.scatterMultiplier != null
+                    ? serverSymbol.scatterMultiplier.AsEnumerable().Reverse().ToList()
+                    : new List<double>(),
                 isWild = isWild,
                 isScatter = isScatter,
                 minMatch = reversedMultipliers.Count > 0 ? 6 - reversedMultipliers.Count : 0

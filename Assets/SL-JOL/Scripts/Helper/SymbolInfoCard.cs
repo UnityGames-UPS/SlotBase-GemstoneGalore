@@ -144,18 +144,43 @@ public class SymbolInfoCard : MonoBehaviour
         bool isWild = symbolId == wildId || (symbolInfo != null && symbolInfo.isWild) || symbolNameLower.Contains("wild");
         bool isScatter = symbolId == scatterId || (symbolInfo != null && symbolInfo.isScatter) || symbolNameLower.Contains("scatter");
 
-        if (isWild || isScatter)
+        bool isBonus = symbolNameLower.Contains("bonus");
+        bool scatterHasPays = isScatter && symbolInfo != null &&
+                              symbolInfo.scatterMultipliers != null && symbolInfo.scatterMultipliers.Count > 0;
+
+        if (scatterHasPays)
+        {
+            // Scatter pays anywhere, multiplied by the total bet.
+            infoText.alignment = TextAlignmentOptions.Flush;
+            infoText.enableWordWrapping = false;
+
+            double totalBet = gameManager != null ? gameManager.GetTotalPay() : 1.0;
+            List<string> lines = new List<string>();
+            int count = symbolInfo.scatterMultipliers.Count;
+            for (int index = count - 1; index >= 0; index--)
+            {
+                int matches = 6 - count + index;
+                double payout = symbolInfo.scatterMultipliers[index] * totalBet;
+                lines.Add($"<color=#FFC700>X{matches}</color>   {payout:0.##}");
+            }
+            infoText.text = string.Join("\n", lines);
+        }
+        else if (isWild || isScatter || isBonus)
         {
             infoText.alignment = TextAlignmentOptions.Center;
             infoText.enableWordWrapping = true;
 
-            if (isScatter)
+            if (isBonus)
             {
-                infoText.text = "3 or more Scatter Symbols Activate Free Games";
+                infoText.text = "3 OR MORE BONUS SYMBOLS AWARD FREE GAMES";
+            }
+            else if (isScatter)
+            {
+                infoText.text = "SCATTER PAYS ANYWHERE, MULTIPLIED BY TOTAL BET";
             }
             else
             {
-                infoText.text = "SUBSTITUTES FOR ALL SYMBOLS EXCEPT SCATTER";
+                infoText.text = "SUBSTITUTES FOR ALL SYMBOLS EXCEPT SCATTER AND BONUS";
             }
         }
         else
