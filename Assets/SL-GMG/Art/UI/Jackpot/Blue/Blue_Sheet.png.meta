@@ -1,0 +1,1080 @@
+fileFormatVersion: 2
+guid: 90a2762b5380f44b0979f0339575b19e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5253237455074213581
+    second: Blue_Sheet_0
+  - first:
+      213: 5754635417237579504
+    second: Blue_Sheet_1
+  - first:
+      213: -2469013322205606042
+    second: Blue_Sheet_2
+  - first:
+      213: 7246718038468989760
+    second: Blue_Sheet_3
+  - first:
+      213: 8254614040447337529
+    second: Blue_Sheet_4
+  - first:
+      213: -8980924983590905495
+    second: Blue_Sheet_5
+  - first:
+      213: 2252520538839043512
+    second: Blue_Sheet_6
+  - first:
+      213: -4310146451790949421
+    second: Blue_Sheet_7
+  - first:
+      213: -1964156009071761690
+    second: Blue_Sheet_8
+  - first:
+      213: 648569486818150069
+    second: Blue_Sheet_9
+  - first:
+      213: -4335600312122761306
+    second: Blue_Sheet_10
+  - first:
+      213: 536612916783406725
+    second: Blue_Sheet_11
+  - first:
+      213: 6265184152898819815
+    second: Blue_Sheet_12
+  - first:
+      213: 9199109119824996935
+    second: Blue_Sheet_13
+  - first:
+      213: -3897044230923699030
+    second: Blue_Sheet_14
+  - first:
+      213: 6013137386561393533
+    second: Blue_Sheet_15
+  - first:
+      213: 2912652466370261252
+    second: Blue_Sheet_16
+  - first:
+      213: -1656301686264432354
+    second: Blue_Sheet_17
+  - first:
+      213: -3599549303712418086
+    second: Blue_Sheet_18
+  - first:
+      213: 9080669213636097868
+    second: Blue_Sheet_19
+  - first:
+      213: -5006585750513872032
+    second: Blue_Sheet_20
+  - first:
+      213: -4113131765094492571
+    second: Blue_Sheet_21
+  - first:
+      213: -4593406584975646247
+    second: Blue_Sheet_22
+  - first:
+      213: 3827719688284680967
+    second: Blue_Sheet_23
+  - first:
+      213: 5064709468329624377
+    second: Blue_Sheet_24
+  - first:
+      213: -8757976606078962808
+    second: Blue_Sheet_25
+  - first:
+      213: 4701029174671886128
+    second: Blue_Sheet_26
+  - first:
+      213: 5183083849840507568
+    second: Blue_Sheet_27
+  - first:
+      213: -1143393923493592662
+    second: Blue_Sheet_28
+  - first:
+      213: -8706163182119110481
+    second: Blue_Sheet_29
+  - first:
+      213: -4671413013539722301
+    second: Blue_Sheet_30
+  - first:
+      213: -6566441641835392107
+    second: Blue_Sheet_31
+  - first:
+      213: 243238150597793447
+    second: Blue_Sheet_32
+  - first:
+      213: -8191005493319098021
+    second: Blue_Sheet_33
+  - first:
+      213: 5082975932816578055
+    second: Blue_Sheet_34
+  - first:
+      213: -206111039163739757
+    second: Blue_Sheet_35
+  - first:
+      213: 4518437727595509838
+    second: Blue_Sheet_36
+  - first:
+      213: 7856266082421943604
+    second: Blue_Sheet_37
+  - first:
+      213: -9181773178321012705
+    second: Blue_Sheet_38
+  - first:
+      213: -8183923488670461594
+    second: Blue_Sheet_39
+  - first:
+      213: -26399699746202539
+    second: Blue_Sheet_40
+  - first:
+      213: 6063684341638651961
+    second: Blue_Sheet_41
+  - first:
+      213: -8412874673615577474
+    second: Blue_Sheet_42
+  - first:
+      213: -6682004736552910740
+    second: Blue_Sheet_43
+  - first:
+      213: -108694376289459090
+    second: Blue_Sheet_44
+  - first:
+      213: 2962331604213068982
+    second: Blue_Sheet_45
+  - first:
+      213: -4613028598910917516
+    second: Blue_Sheet_46
+  - first:
+      213: 6249397250853399216
+    second: Blue_Sheet_47
+  - first:
+      213: 710494814492472334
+    second: Blue_Sheet_48
+  - first:
+      213: -2638368483638354497
+    second: Blue_Sheet_49
+  - first:
+      213: -2747307977096708655
+    second: Blue_Sheet_50
+  - first:
+      213: -1593803016223133181
+    second: Blue_Sheet_51
+  - first:
+      213: -5375915953977112513
+    second: Blue_Sheet_52
+  - first:
+      213: 8456239588566776882
+    second: Blue_Sheet_53
+  - first:
+      213: 3258554459799501922
+    second: Blue_Sheet_54
+  - first:
+      213: -8025983247340199785
+    second: Blue_Sheet_55
+  - first:
+      213: -7699629738587111120
+    second: Blue_Sheet_56
+  - first:
+      213: -2150593043735233902
+    second: Blue_Sheet_57
+  - first:
+      213: 5633085461645708373
+    second: Blue_Sheet_58
+  - first:
+      213: 2022475301782815403
+    second: Blue_Sheet_59
+  - first:
+      213: -5440593473891508587
+    second: Blue_Sheet_60
+  - first:
+      213: 6403848389166182338
+    second: Blue_Sheet_61
+  - first:
+      213: -8087959106973601803
+    second: Blue_Sheet_62
+  - first:
+      213: -6250085826266560517
+    second: Blue_Sheet_63
+  - first:
+      213: 3745602620691948759
+    second: Blue_Sheet_64
+  - first:
+      213: 7495686858816639431
+    second: Blue_Sheet_65
+  - first:
+      213: -8236304800499708266
+    second: Blue_Sheet_66
+  - first:
+      213: -8356164701315986043
+    second: Blue_Sheet_67
+  - first:
+      213: -6218577382611483783
+    second: Blue_Sheet_68
+  - first:
+      213: 5414913479323992221
+    second: Blue_Sheet_69
+  - first:
+      213: 7642870550306357248
+    second: Blue_Sheet_70
+  - first:
+      213: -6355940913899524700
+    second: Blue_Sheet_71
+  - first:
+      213: -4108751745557750716
+    second: Blue_Sheet_72
+  - first:
+      213: -2319514289710330244
+    second: Blue_Sheet_73
+  - first:
+      213: 5318390433617214622
+    second: Blue_Sheet_74
+  - first:
+      213: 4699490620858768233
+    second: Blue_tube_00000
+  - first:
+      213: 5509920381800776761
+    second: Blue_tube_00001
+  - first:
+      213: -1991883212459604598
+    second: Blue_tube_00002
+  - first:
+      213: 2426136083794664510
+    second: Blue_tube_00003
+  - first:
+      213: -7021776010695364099
+    second: Blue_tube_00004
+  - first:
+      213: 8557233606681304012
+    second: Blue_tube_00005
+  - first:
+      213: 1942298523867333365
+    second: Blue_tube_00006
+  - first:
+      213: 8071579789372804990
+    second: Blue_tube_00007
+  - first:
+      213: -2157140270266190510
+    second: Blue_tube_00008
+  - first:
+      213: 4992639577296748419
+    second: Blue_tube_00009
+  - first:
+      213: 274878368169239321
+    second: Blue_tube_00010
+  - first:
+      213: 4911109713387347205
+    second: Blue_tube_00011
+  - first:
+      213: 3039671075113591053
+    second: Blue_tube_00012
+  - first:
+      213: -6854109040026207625
+    second: Blue_tube_00013
+  - first:
+      213: 4792980506658898924
+    second: Blue_tube_00014
+  - first:
+      213: 6802632235198174066
+    second: Blue_tube_00015
+  - first:
+      213: 5924231408081926646
+    second: Blue_tube_00016
+  - first:
+      213: -5087483142346890251
+    second: Blue_tube_00017
+  - first:
+      213: -695717934675293239
+    second: Blue_tube_00018
+  - first:
+      213: -6406816858066096845
+    second: Blue_tube_00019
+  - first:
+      213: 6096354957922384037
+    second: Blue_tube_00020
+  - first:
+      213: 2093645406087858996
+    second: Blue_tube_00021
+  - first:
+      213: 6620173492939753006
+    second: Blue_tube_00022
+  - first:
+      213: -649968280803791304
+    second: Blue_tube_00023
+  - first:
+      213: -8363227605341554827
+    second: Blue_tube_00024
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 3
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Blue_tube_00000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1284
+        width: 459
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96b119912d1f73140800000000000000
+      internalID: 4699490620858768233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_tube_00001
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 1284
+        width: 459
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9348be9f46b277c40800000000000000
+      internalID: 5509920381800776761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_tube_00002
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 1284
+        width: 459
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a85084f85c86b54e0800000000000000
+      internalID: -1991883212459604598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_tube_00003
+      rect:
+        serializedVersion: 2
+        x: 1383
+        y: 1284
+        width: 459
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3c965bf9ed5ba120800000000000000
+      internalID: 2426136083794664510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_tube_00004
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1070
+        width: 459
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df1b426dbe3ad8e90800000000000000
+      internalID: -7021776010695364099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_tube_00005
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 1070
+        width: 459
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccb164a80a661c670800000000000000
+      internalID: 8557233606681304012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_tube_00006
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 1070
+        width: 459
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f2c0ea773e64fa10800000000000000
+      internalID: 1942298523867333365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_tube_00007
+      rect:
+        serializedVersion: 2
+        x: 1383
+        y: 1070
+        width: 459
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7fc9c9ad03040070800000000000000
+      internalID: 8071579789372804990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_tube_00008
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 856
+        width: 459
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 255f71c6a5c4012e0800000000000000
+      internalID: -2157140270266190510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_tube_00009
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 856
+        width: 459
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38f34505e3b694540800000000000000
+      internalID: 4992639577296748419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_tube_00010
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 856
+        width: 459
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 913aa236b6090d300800000000000000
+      internalID: 274878368169239321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_tube_00011
+      rect:
+        serializedVersion: 2
+        x: 1383
+        y: 856
+        width: 459
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50d5c6f9344c72440800000000000000
+      internalID: 4911109713387347205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_tube_00012
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 642
+        width: 459
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d01ec2aecb41f2a20800000000000000
+      internalID: 3039671075113591053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_tube_00013
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 642
+        width: 459
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77ab179842051e0a0800000000000000
+      internalID: -6854109040026207625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_tube_00014
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 642
+        width: 459
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce386c26066148240800000000000000
+      internalID: 4792980506658898924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_tube_00015
+      rect:
+        serializedVersion: 2
+        x: 1383
+        y: 642
+        width: 459
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 273db9cd9fdc76e50800000000000000
+      internalID: 6802632235198174066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_tube_00016
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 428
+        width: 459
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f97fe5e319173250800000000000000
+      internalID: 5924231408081926646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_tube_00017
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 428
+        width: 459
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f320a36901a569b0800000000000000
+      internalID: -5087483142346890251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_tube_00018
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 428
+        width: 459
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cb8fc779305856f0800000000000000
+      internalID: -695717934675293239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_tube_00019
+      rect:
+        serializedVersion: 2
+        x: 1383
+        y: 428
+        width: 459
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33d6cf9230a6617a0800000000000000
+      internalID: -6406816858066096845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_tube_00020
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 214
+        width: 459
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a8b7abc88a9a9450800000000000000
+      internalID: 6096354957922384037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_tube_00021
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 214
+        width: 459
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43bce7b776f1e0d10800000000000000
+      internalID: 2093645406087858996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_tube_00022
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 214
+        width: 459
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e26812677b49fdb50800000000000000
+      internalID: 6620173492939753006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_tube_00023
+      rect:
+        serializedVersion: 2
+        x: 1383
+        y: 214
+        width: 459
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83e2b63da49daf6f0800000000000000
+      internalID: -649968280803791304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_tube_00024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 459
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57730ef9dc8dfeb80800000000000000
+      internalID: -8363227605341554827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Blue_Sheet_0: 5253237455074213581
+      Blue_Sheet_1: 5754635417237579504
+      Blue_Sheet_10: -4335600312122761306
+      Blue_Sheet_11: 536612916783406725
+      Blue_Sheet_12: 6265184152898819815
+      Blue_Sheet_13: 9199109119824996935
+      Blue_Sheet_14: -3897044230923699030
+      Blue_Sheet_15: 6013137386561393533
+      Blue_Sheet_16: 2912652466370261252
+      Blue_Sheet_17: -1656301686264432354
+      Blue_Sheet_18: -3599549303712418086
+      Blue_Sheet_19: 9080669213636097868
+      Blue_Sheet_2: -2469013322205606042
+      Blue_Sheet_20: -5006585750513872032
+      Blue_Sheet_21: -4113131765094492571
+      Blue_Sheet_22: -4593406584975646247
+      Blue_Sheet_23: 3827719688284680967
+      Blue_Sheet_24: 5064709468329624377
+      Blue_Sheet_25: -8757976606078962808
+      Blue_Sheet_26: 4701029174671886128
+      Blue_Sheet_27: 5183083849840507568
+      Blue_Sheet_28: -1143393923493592662
+      Blue_Sheet_29: -8706163182119110481
+      Blue_Sheet_3: 7246718038468989760
+      Blue_Sheet_30: -4671413013539722301
+      Blue_Sheet_31: -6566441641835392107
+      Blue_Sheet_32: 243238150597793447
+      Blue_Sheet_33: -8191005493319098021
+      Blue_Sheet_34: 5082975932816578055
+      Blue_Sheet_35: -206111039163739757
+      Blue_Sheet_36: 4518437727595509838
+      Blue_Sheet_37: 7856266082421943604
+      Blue_Sheet_38: -9181773178321012705
+      Blue_Sheet_39: -8183923488670461594
+      Blue_Sheet_4: 8254614040447337529
+      Blue_Sheet_40: -26399699746202539
+      Blue_Sheet_41: 6063684341638651961
+      Blue_Sheet_42: -8412874673615577474
+      Blue_Sheet_43: -6682004736552910740
+      Blue_Sheet_44: -108694376289459090
+      Blue_Sheet_45: 2962331604213068982
+      Blue_Sheet_46: -4613028598910917516
+      Blue_Sheet_47: 6249397250853399216
+      Blue_Sheet_48: 710494814492472334
+      Blue_Sheet_49: -2638368483638354497
+      Blue_Sheet_5: -8980924983590905495
+      Blue_Sheet_50: -2747307977096708655
+      Blue_Sheet_51: -1593803016223133181
+      Blue_Sheet_52: -5375915953977112513
+      Blue_Sheet_53: 8456239588566776882
+      Blue_Sheet_54: 3258554459799501922
+      Blue_Sheet_55: -8025983247340199785
+      Blue_Sheet_56: -7699629738587111120
+      Blue_Sheet_57: -2150593043735233902
+      Blue_Sheet_58: 5633085461645708373
+      Blue_Sheet_59: 2022475301782815403
+      Blue_Sheet_6: 2252520538839043512
+      Blue_Sheet_60: -5440593473891508587
+      Blue_Sheet_61: 6403848389166182338
+      Blue_Sheet_62: -8087959106973601803
+      Blue_Sheet_63: -6250085826266560517
+      Blue_Sheet_64: 3745602620691948759
+      Blue_Sheet_65: 7495686858816639431
+      Blue_Sheet_66: -8236304800499708266
+      Blue_Sheet_67: -8356164701315986043
+      Blue_Sheet_68: -6218577382611483783
+      Blue_Sheet_69: 5414913479323992221
+      Blue_Sheet_7: -4310146451790949421
+      Blue_Sheet_70: 7642870550306357248
+      Blue_Sheet_71: -6355940913899524700
+      Blue_Sheet_72: -4108751745557750716
+      Blue_Sheet_73: -2319514289710330244
+      Blue_Sheet_74: 5318390433617214622
+      Blue_Sheet_8: -1964156009071761690
+      Blue_Sheet_9: 648569486818150069
+      Blue_tube_00000: 4699490620858768233
+      Blue_tube_00001: 5509920381800776761
+      Blue_tube_00002: -1991883212459604598
+      Blue_tube_00003: 2426136083794664510
+      Blue_tube_00004: -7021776010695364099
+      Blue_tube_00005: 8557233606681304012
+      Blue_tube_00006: 1942298523867333365
+      Blue_tube_00007: 8071579789372804990
+      Blue_tube_00008: -2157140270266190510
+      Blue_tube_00009: 4992639577296748419
+      Blue_tube_00010: 274878368169239321
+      Blue_tube_00011: 4911109713387347205
+      Blue_tube_00012: 3039671075113591053
+      Blue_tube_00013: -6854109040026207625
+      Blue_tube_00014: 4792980506658898924
+      Blue_tube_00015: 6802632235198174066
+      Blue_tube_00016: 5924231408081926646
+      Blue_tube_00017: -5087483142346890251
+      Blue_tube_00018: -695717934675293239
+      Blue_tube_00019: -6406816858066096845
+      Blue_tube_00020: 6096354957922384037
+      Blue_tube_00021: 2093645406087858996
+      Blue_tube_00022: 6620173492939753006
+      Blue_tube_00023: -649968280803791304
+      Blue_tube_00024: -8363227605341554827
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

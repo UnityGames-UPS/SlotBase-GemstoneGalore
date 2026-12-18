@@ -34,6 +34,16 @@ public class SlotView : MonoBehaviour
     [Tooltip("Winbox/Slot through Slot (4), with each reel's Images 1 through 4 in top-to-bottom order.")]
     [SerializeField] private List<ReelImages> winBoxImages = new List<ReelImages>(5);
 
+    [Header("Win presentation")]
+    [Tooltip("Dark cells over the reel window (5 reels x 3 rows, reel by reel). Cells that are not part of the win are shown.")]
+    [SerializeField] private RectTransform winDimCells;
+    [Tooltip("Glowing payline drawn through the cell centres of the winning line.")]
+    [SerializeField] private PaylineGraphic paylineGraphic;
+
+    [Header("Bonus trigger")]
+    [Tooltip("Floating sparkles shown over the reels while the bonus trigger symbols animate.")]
+    [SerializeField] private SparkleBurst bonusSparkles;
+
     [Header("Win Highlight - Frame Sequence")]
     [Tooltip("Folder under any Resources folder holding the WinBox frames (sorted by name).")]
     [SerializeField] private string winBoxFramesResourcePath = "GemstoneWinBox";
@@ -1169,6 +1179,16 @@ public class SlotView : MonoBehaviour
 
         if (hasFreeSpinTrigger)
         {
+            if (bonusSparkles != null)
+            {
+                // White flash and ring on every bonus symbol, then sparkles over the reels.
+                foreach (int flat in allWinPositions)
+                {
+                    RectTransform cell = WinCell(flat % 5, flat / 5);
+                    if (cell != null) bonusSparkles.Shockwave(cell.TransformPoint(cell.rect.center));
+                }
+                bonusSparkles.Play(3.6f);
+            }
             yield return AnimateWinPositions(
                 allWinPositions,
                 1,
@@ -1190,6 +1210,11 @@ public class SlotView : MonoBehaviour
             if (winLine.positions != null && winLine.positions.Count > 0)
                 displayWinLines.Add(winLine);
         }
+
+        // Gemstone: the total win first counts up on the centre cell (middle reel, middle row).
+        double totalWin = 0;
+        foreach (WinLine winLine in winLines) totalWin += winLine.winAmount;
+        if (totalWin > 0) ShowWinAmountAt(1, 2, totalWin);
 
         // Preserve the initial all-wins presentation for two complete symbol
         // loops before moving into the individual winning-line sequence.
@@ -1385,17 +1410,70 @@ public class SlotView : MonoBehaviour
 
         // Server lineIndex is zero-based, matching Line1 through Line40 in this list.
         int lineIndex = winLine.lineId;
-        if (showWinLineArt && lineIndex >= 0 && lineIndex < winLineObjects.Count && winLineObjects[lineIndex] != null)
+        if (showWinLineArt && paylineGraphic != null)
+        {
+            ShowPayline(winLine);
+        }
+        else if (showWinLineArt && lineIndex >= 0 && lineIndex < winLineObjects.Count && winLineObjects[lineIndex] != null)
         {
             winLineObjects[lineIndex].SetActive(true);
         }
 
-        // Gemstone: the amount sits on the last (right-most) winning symbol of the line.
-        int lastFlat = winLine.positions[0];
-        foreach (int flat in winLine.positions)
-            if (flat % 5 > lastFlat % 5) lastFlat = flat;
-        int amountRow = Mathf.Clamp(lastFlat / 5, 0, VisibleRowCount - 1);
-        int amountColumn = lastFlat % 5;
+        // Gemstone: the line amount sits on the middle reel, on the row where the line crosses it.
+        ShowWinAmountAt(GetWinAmountRow(winLine), 2, winLine.winAmount);
+    }
+
+    private RectTransform WinCell(int column, int row)
+    {
+        if (winBoxImages == null || column < 0 || column >= winBoxImages.Count) return null;
+        List<Image> images = winBoxImages[column]?.images;
+        if (images == null || row < 0 || row >= images.Count || images[row] == null) return null;
+        return images[row].rectTransform;
+    }
+
+    private static readonly Vector3[] cellCorners = new Vector3[4];
+
+    // The whole payline (all five reels) through the cell centres; winning cells are passed so the
+    // line is drawn faint inside them.
+    private void ShowPayline(WinLine winLine)
+    {
+        RectTransform space = paylineGraphic.rectTransform;
+        List<List<int>> paylines = gameManager?.gameConfig?.paylines;
+        List<int> pattern = paylines != null && winLine.lineId >= 0 && winLine.lineId < paylines.Count
+            ? paylines[winLine.lineId] : null;
+
+        var linePoints = new List<Vector2>();
+        if (pattern != null)
+        {
+            for (int column = 0; column < 5 && column < pattern.Count; column++)
+            {
+                RectTransform cell = WinCell(column, Mathf.Clamp(pattern[column], 0, VisibleRowCount - 1));
+                if (cell != null) linePoints.Add(space.InverseTransformPoint(cell.TransformPoint(cell.rect.center)));
+            }
+        }
+
+        var winningCells = new List<Rect>();
+        var sorted = new List<int>(winLine.positions);
+        sorted.Sort((a, b) => (a % 5).CompareTo(b % 5));
+        foreach (int flat in sorted)
+        {
+            RectTransform cell = WinCell(flat % 5, flat / 5);
+            if (cell == null) continue;
+            cell.GetWorldCorners(cellCorners);
+            Vector2 min = space.InverseTransformPoint(cellCorners[0]);
+            Vector2 max = space.InverseTransformPoint(cellCorners[2]);
+            winningCells.Add(Rect.MinMaxRect(min.x, min.y, max.x, max.y));
+            if (pattern == null) linePoints.Add((min + max) * 0.5f);
+        }
+
+        paylineGraphic.Show(linePoints, winningCells);
+    }
+
+    // Gemstone: counts the amount up with a pop on the given cell (row, reel).
+    private void ShowWinAmountAt(int row, int column, double target)
+    {
+        int amountRow = Mathf.Clamp(row, 0, VisibleRowCount - 1);
+        int amountColumn = Mathf.Clamp(column, 0, 4);
         TMPro.TMP_Text amountText = amountRow switch
         {
             0 => winAmountTopText,
@@ -1411,8 +1489,8 @@ public class SlotView : MonoBehaviour
 
             amountText.richText = true;
             RectTransform amountRect = amountText.rectTransform;
-            amountRect.anchoredPosition = new Vector2(WinAmountColumnX[amountColumn], amountRect.anchoredPosition.y);
-            double target = winLine.winAmount;
+            RectTransform cell = WinCell(amountColumn, amountRow);
+            if (cell != null) amountRect.position = cell.TransformPoint(cell.rect.center);
             int decimals = 2; // always two decimals, as in the live game (0.10, 1.20)
             amountText.text = ToSpriteDigits(0, decimals);
             amountText.gameObject.SetActive(true);
@@ -1427,8 +1505,6 @@ public class SlotView : MonoBehaviour
         }
     }
 
-    // Centre x of each reel inside SlotObject/Winamounts (matches the 5 reel columns).
-    private static readonly float[] WinAmountColumnX = { -490.2f, -245.1f, 0f, 245.1f, 490.2f };
 
     private static int CountDecimals(double value)
     {
@@ -1455,13 +1531,22 @@ public class SlotView : MonoBehaviour
     private void DimSymbolsExcept(List<Vector2Int> winningPositions)
     {
         var keep = new HashSet<Vector2Int>(winningPositions ?? new List<Vector2Int>());
+        // With the dark cells in place the whole cell is darkened (symbol and background), like the
+        // live game; the symbol tint is only the fallback.
+        bool useCells = winDimCells != null;
+        if (useCells)
+        {
+            winDimCells.gameObject.SetActive(true);
+            for (int i = 0; i < winDimCells.childCount; i++)
+                winDimCells.GetChild(i).gameObject.SetActive(!keep.Contains(new Vector2Int(i / 3, i % 3)));
+        }
         for (int col = 0; col < 5; col++)
         {
             for (int row = 0; row < VisibleRowCount; row++)
             {
                 Image image = GetNormalResultImage(col, row);
                 if (image == null) continue;
-                Color tint = keep.Contains(new Vector2Int(col, row)) ? Color.white : nonWinningSymbolTint;
+                Color tint = useCells || keep.Contains(new Vector2Int(col, row)) ? Color.white : nonWinningSymbolTint;
                 image.color = new Color(tint.r, tint.g, tint.b, image.color.a);
             }
         }
@@ -1470,6 +1555,7 @@ public class SlotView : MonoBehaviour
 
     private void UndimAllSymbols()
     {
+        if (winDimCells != null) winDimCells.gameObject.SetActive(false);
         if (!symbolsDimmed) return;
         for (int col = 0; col < 5; col++)
         {
@@ -1514,6 +1600,7 @@ public class SlotView : MonoBehaviour
 
     private void HideWinLinePresentation()
     {
+        if (paylineGraphic != null) paylineGraphic.Hide();
         if (winLineObjects != null)
         {
             foreach (GameObject lineObject in winLineObjects)
@@ -1569,6 +1656,13 @@ public class SlotView : MonoBehaviour
             sequence.AppendInterval(winLineBoxToAnimationDelay);
         sequence.AppendCallback(() => AnimateSymbolSingleLoop(column, row, loopCount));
         winTweens.Add(sequence);
+    }
+
+    // Stops the win presentation at once (used when the player spins during it).
+    internal void SkipWinPresentation()
+    {
+        if (bonusSparkles != null) bonusSparkles.Stop();
+        KillWinTweens(true);
     }
 
     private void KillWinTweens(bool stopCoroutine = true)

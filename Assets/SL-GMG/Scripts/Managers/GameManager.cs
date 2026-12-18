@@ -150,6 +150,9 @@ public class GameManager : MonoBehaviour
         if (waitingForFreeSpinStart) return;
         if (AreFreeSpinControlsLocked && !isInFreeSpins) return;
 
+        // Spin pressed while the win is still being shown: end the presentation and go straight to the next spin.
+        if (CanSkipWinPresentation()) SkipWinPresentation();
+
         if (currentState != GameState.Idle) return;
         if (!socketManager.isConnected) return;
 
@@ -164,6 +167,24 @@ public class GameManager : MonoBehaviour
         }
 
         StartSpin();
+    }
+
+    private bool CanSkipWinPresentation()
+    {
+        return currentState == GameState.ShowingWin &&
+            !isAutoPlaying && !isInFreeSpins && !waitingForFreeSpinStart &&
+            lastResult != null &&
+            !(lastResult.freeSpinData != null && lastResult.freeSpinData.isTriggered) &&
+            !uiManager.IsSpecialWinActive;
+    }
+
+    // Finishes the round the same way the end of the win animation would, without waiting for it.
+    private void SkipWinPresentation()
+    {
+        slotView?.SkipWinPresentation();
+        currentState = GameState.Idle;
+        uiManager.EnableControlsAfterWinAnimation();
+        ProcessSpinResult();
     }
 
     internal void RequestStop()
@@ -208,6 +229,9 @@ public class GameManager : MonoBehaviour
             slotView.StartSpin();
         }
 
+#if UNITY_EDITOR
+        if (!TryEditorTestSpin())
+#endif
         socketManager.SendSpinRequest(currentBetIndex, isInFreeSpins);
 
         if (spinCoroutine != null)
@@ -348,6 +372,28 @@ public class GameManager : MonoBehaviour
 
         ProcessSpinResult();
     }
+
+#if UNITY_EDITOR
+    // Editor only: the Gemstone > Test menu (Assets/Editor/GemstoneTestSpins.cs) can replace the
+    // next server result with a made-up one. Does nothing if that file is deleted.
+    private bool TryEditorTestSpin()
+    {
+        var testSpins = System.Type.GetType("GemstoneTestSpins, Assembly-CSharp-Editor");
+        var takePending = testSpins?.GetMethod("TakePending");
+        if (!(takePending?.Invoke(null, new object[] { isInFreeSpins, currentBetIndex }) is string json)) return false;
+        StartCoroutine(DeliverEditorTestResult(json));
+        return true;
+    }
+
+    private IEnumerator DeliverEditorTestResult(string json)
+    {
+        yield return new WaitForSeconds(0.6f);
+        var response = Newtonsoft.Json.JsonConvert.DeserializeObject<ServerSpinResponse>(json);
+        SpinResult result = InitDataConverter.ConvertServerResponseToSpinResult(response, playerData.balance, gameConfig);
+        result.playerData.currentBetIndex = currentBetIndex;
+        OnSpinResultReceived(result);
+    }
+#endif
 
     internal void OnSpinResultReceived(SpinResult result)
     {

@@ -47,7 +47,7 @@ public static class GemstoneLayoutSnapshots
         {
             SetActive(bg, "LandscapeBackdrop", !s.portrait);
             SetActive(bg, "LandScapeObj", !s.portrait);
-            SetActive(bg, "PortraitIMG", s.portrait);
+            SetActive(bg, "PortraitBackdrop", s.portrait);
             SetActive(bg, "PortraitObj", s.portrait);
             SetActive(bg, "SlotBG/GemstoneBonus/FreeGamesHud", true);
 
@@ -108,6 +108,85 @@ public static class GemstoneLayoutSnapshots
         handle?.Invoke(scaler, null);
         Canvas.ForceUpdateCanvases();
         Debug.Log("[Snapshots] Saved to " + Path.GetFullPath(dir));
+    }
+
+    // Shows a 3-symbol win on the middle row (glow boxes + payline 1) and renders it, then restores the scene.
+    [MenuItem("Gemstone/Layout/Render Win Preview")]
+    static void RenderWin()
+    {
+        GameObject canvasGo = GameObject.Find("MainCanvas");
+        var canvas = canvasGo.GetComponent<Canvas>();
+        var scaler = canvasGo.GetComponent<CanvasScaler>();
+        Camera cam = canvas.worldCamera;
+        Transform slot = canvasGo.transform.Find("BG/SlotBG/SlotObject");
+        Undo.IncrementCurrentGroup();
+        int group = Undo.GetCurrentGroup();
+        Sprite[] frames = Resources.LoadAll<Sprite>("GemstoneWinBox");
+        System.Array.Sort(frames, (a, b) => string.CompareOrdinal(a.name, b.name));
+        // A 3-symbol win on a V-shaped line: reel 1 middle, reels 2-3 bottom; the line goes on to reel 5.
+        int[] pattern = { 1, 2, 2, 2, 1 };
+        int winCount = 3;
+        Transform winbox = slot.Find("Winbox");
+        var cells = new RectTransform[5];
+        for (int c = 0; c < 5; c++)
+        {
+            Transform box = winbox.GetChild(c).GetChild(pattern[c]);
+            cells[c] = (RectTransform)box;
+            if (c >= winCount) continue;
+            Undo.RecordObject(box.gameObject, "win"); box.gameObject.SetActive(true);
+            var img = box.GetComponent<Image>();
+            if (img && frames.Length > 0) { Undo.RecordObject(img, "win"); img.sprite = frames[0]; img.color = Color.white; }
+        }
+        Transform dim = slot.Find("WinDim");
+        if (dim)
+        {
+            Undo.RecordObject(dim.gameObject, "win"); dim.gameObject.SetActive(true);
+            for (int i = 0; i < dim.childCount; i++)
+            {
+                GameObject cell = dim.GetChild(i).gameObject;
+                Undo.RecordObject(cell, "win");
+                cell.SetActive(!(i / 3 < winCount && pattern[i / 3] == i % 3));
+            }
+        }
+        var payline = slot.Find("Payline") ? slot.Find("Payline").GetComponent<PaylineGraphic>() : null;
+        if (payline)
+        {
+            Undo.RecordObject(payline.gameObject, "win");
+            var space = payline.rectTransform;
+            var pts = new System.Collections.Generic.List<Vector2>();
+            var rects = new System.Collections.Generic.List<Rect>();
+            var corners = new Vector3[4];
+            for (int c = 0; c < 5; c++)
+            {
+                pts.Add(space.InverseTransformPoint(cells[c].TransformPoint(cells[c].rect.center)));
+                if (c >= winCount) continue;
+                cells[c].GetWorldCorners(corners);
+                Vector2 min = space.InverseTransformPoint(corners[0]), max = space.InverseTransformPoint(corners[2]);
+                rects.Add(Rect.MinMaxRect(min.x, min.y, max.x, max.y));
+            }
+            payline.Show(pts, rects);
+        }
+
+        Undo.RecordObject(scaler, "win");
+        scaler.referenceResolution = new Vector2(1920, 1080);
+        scaler.matchWidthOrHeight = 0f;
+        var rt = new RenderTexture(1920, 1080, 24, RenderTextureFormat.ARGB32);
+        RenderTexture prev = cam.targetTexture;
+        cam.targetTexture = rt;
+        MethodInfo handle = typeof(CanvasScaler).GetMethod("Handle", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+        for (int pass = 0; pass < 3; pass++) { handle?.Invoke(scaler, null); Canvas.ForceUpdateCanvases(); }
+        cam.Render();
+        RenderTexture.active = rt;
+        var tex = new Texture2D(1920, 1080, TextureFormat.RGB24, false);
+        tex.ReadPixels(new Rect(0, 0, 1920, 1080), 0, 0); tex.Apply();
+        Directory.CreateDirectory("Library/GemstoneTidy/Shots");
+        File.WriteAllBytes("Library/GemstoneTidy/Shots/WIN_1920x1080.png", tex.EncodeToPNG());
+        RenderTexture.active = null; cam.targetTexture = prev;
+        Object.DestroyImmediate(tex); rt.Release(); Object.DestroyImmediate(rt);
+        Undo.CollapseUndoOperations(group);
+        Undo.RevertAllDownToGroup(group);
+        handle?.Invoke(scaler, null);
+        Debug.Log("[Snapshots] Win preview saved");
     }
 
     static void SetActive(Transform root, string path, bool on)

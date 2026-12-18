@@ -36,6 +36,14 @@ public class GemstoneBonusUI : MonoBehaviour
     [SerializeField] private int[] freeGameOptions = { 4, 5, 6, 7 };
     [SerializeField] private int[] multiplierOptions = { 3, 4, 5, 6 };
     [SerializeField, Min(1f)] private float autoPickSeconds = 8f;
+    [Tooltip("Free spins / multiplier table. Hidden while the gemstones are picked, shown for the TNT pick.")]
+    [SerializeField] private GameObject pickTable;
+
+    [Header("Effects")]
+    [Tooltip("Black film used to fade between the reels, the pick screen and the free games.")]
+    [SerializeField] private Image fade;
+    [Tooltip("Glitter for the board opening and for picked gemstones / TNT.")]
+    [SerializeField] private SparkleBurst sparkles;
 
     [Header("Free games mode")]
     [SerializeField] private GameObject freeGamesBackground;
@@ -60,10 +68,12 @@ public class GemstoneBonusUI : MonoBehaviour
     private Tween countTween;
     private Action boardClick;
     private readonly List<Vector3> itemBasePositions = new List<Vector3>();
+    private float baseBoardScale = 1f;
 
     private void Awake()
     {
         foreach (Button item in pickItems) itemBasePositions.Add(item ? item.transform.localPosition : Vector3.zero);
+        if (boardGroup) baseBoardScale = boardGroup.localScale.x;
         for (int i = 0; i < pickItems.Count; i++)
         {
             int index = i;
@@ -125,25 +135,54 @@ public class GemstoneBonusUI : MonoBehaviour
         UpdateHidden();
         SetDim(true);
 
-        // 1. Bonus Game board.
-        yield return ShowBoard("BONUS GAME", "PICK YOUR PRIZES", false, 2.2f);
+        // 1. Congratulations / Bonus Game board over the reels, then fade to black.
+        yield return ShowBoard("BONUS GAME", "", true, 1.9f);
+        yield return Fade(true);
 
-        // 2. Gemstone pick: number of free games.
+        // 2. Gemstone pick: number of free games. The table only appears for the TNT pick.
         SetTable(spins: "?", multiplier: "?");
-        yield return PickRound(gemSprite, "PICK A GEMSTONE TO REVEAL\nNUMBER OF FREE SPINS",
-            spins, freeGameOptions, v => v.ToString(), v => SetTable(v.ToString(), "?"));
+        if (pickTable) pickTable.SetActive(false);
+        PreparePick(gemSprite, "PICK A GEMSTONE TO REVEAL\nNUMBER OF FREE SPINS");
+        yield return Fade(false);
+        yield return PickRound(spins, freeGameOptions, v => v.ToString(), "FREE SPINS",
+            v => SetTable(v.ToString(), "?"));
+        yield return ExitItems();
 
         // 3. TNT pick: multiplier.
-        yield return PickRound(tntSprite, "PICK A TNT\nTO REVEAL MULTIPLIER",
-            multiplier, multiplierOptions, v => "X" + v, v => SetTable(spins.ToString(), "X" + v));
+        SetTable(spins.ToString(), "?");
+        if (pickTable) pickTable.SetActive(true);
+        PreparePick(tntSprite, "PICK A TNT\nTO REVEAL MULTIPLIER");
+        yield return PickRound(multiplier, multiplierOptions, v => "X" + v, null,
+            v => SetTable(spins.ToString(), "X" + v));
 
-        yield return new WaitForSeconds(1.2f);
+        // 4. You Won board over the pick screen, then the TNT leaves and the screen fades to the free games.
+        yield return ShowBoard("YOU WON",
+            $"<color=#FFD800>{spins}</color>  <color=#3BFF4A>FREE SPINS</color>\n<size=72%>WITH <color=#FF9A1E>X{multiplier}</color> MULTIPLIER</size>",
+            true, 2.4f);
+        yield return ExitItems();
+        yield return Fade(true);
+
         HidePick();
         SetDim(false);
         flow = null;
         introActive = false;
         UpdateHidden();
         onDone?.Invoke();
+        yield return Fade(false);
+    }
+
+    private IEnumerator Fade(bool toBlack, float seconds = 0.35f)
+    {
+        if (!fade) yield break;
+        fade.DOKill();
+        fade.raycastTarget = false;
+        if (toBlack)
+        {
+            Color c = fade.color; c.a = 0f; fade.color = c;
+            fade.gameObject.SetActive(true);
+        }
+        yield return fade.DOFade(toBlack ? 1f : 0f, seconds).WaitForCompletion();
+        if (!toBlack) fade.gameObject.SetActive(false);
     }
 
     private IEnumerator RetriggerFlow(int addedSpins, Action onDone)
@@ -170,15 +209,12 @@ public class GemstoneBonusUI : MonoBehaviour
 
     // ---------- picks ----------
 
-    private IEnumerator PickRound(Sprite sprite, string title, int awarded, int[] options,
-        Func<int, string> format, Action<int> onRevealed)
+    // Shows the empty pick screen with its title; the items stay hidden until PickRound.
+    private void PreparePick(Sprite sprite, string title)
     {
-        if (pickPanel == null) { onRevealed?.Invoke(awarded); yield break; }
-
+        if (pickPanel == null) return;
         pickPanel.gameObject.SetActive(true);
         if (pickTitle) pickTitle.text = title;
-        pickedIndex = -1;
-
         for (int i = 0; i < pickItems.Count; i++)
         {
             Button item = pickItems[i];
@@ -188,15 +224,32 @@ public class GemstoneBonusUI : MonoBehaviour
             img.color = Color.white;
             TMP_Text text = ValueText(item);
             if (text) text.gameObject.SetActive(false);
-            item.interactable = true;
+            item.interactable = false;
             Transform t = item.transform;
             t.DOKill();
             if (i < itemBasePositions.Count) t.localPosition = itemBasePositions[i];
             t.localScale = Vector3.zero;
-            t.DOScale(1f, 0.35f).SetEase(Ease.OutBack).SetDelay(0.08f * i);
+        }
+    }
+
+    private IEnumerator PickRound(int awarded, int[] options, Func<int, string> format, string pickedLabel,
+        Action<int> onRevealed)
+    {
+        if (pickPanel == null) { onRevealed?.Invoke(awarded); yield break; }
+        pickedIndex = -1;
+
+        // Items pop in one after another.
+        for (int i = 0; i < pickItems.Count; i++)
+        {
+            Button item = pickItems[i];
+            if (!item) continue;
+            Transform t = item.transform;
+            t.DOScale(1f, 0.4f).SetEase(Ease.OutBack);
             t.DOLocalMoveY(t.localPosition.y + 8f, 0.9f).SetEase(Ease.InOutSine)
                 .SetLoops(-1, LoopType.Yoyo).SetDelay(0.5f + 0.1f * i);
+            yield return new WaitForSeconds(0.28f);
         }
+        foreach (Button item in pickItems) if (item) item.interactable = true;
 
         float waited = 0f;
         while (pickedIndex < 0 && waited < autoPickSeconds)
@@ -209,30 +262,46 @@ public class GemstoneBonusUI : MonoBehaviour
         foreach (Button item in pickItems) if (item) item.interactable = false;
         AudioManager.Instance?.PlayButton();
 
-        // Picked item shows the server's value.
+        // Picked item shows the server's value with a glitter burst.
         Button chosen = pickItems[pickedIndex];
         chosen.transform.DOKill();
         chosen.transform.DOPunchScale(Vector3.one * 0.25f, 0.4f, 6, 0.6f);
-        RevealValue(chosen, format(awarded), true);
+        if (sparkles) sparkles.Burst(chosen.transform.position, 16, 170f);
+        string chosenText = "<color=#FFE23A>" + format(awarded) + "</color>";
+        if (!string.IsNullOrEmpty(pickedLabel))
+            chosenText += "\n<size=34%><color=#FF9A1E>" + pickedLabel + "</color></size>";
+        RevealValue(chosen, chosenText, true);
         onRevealed?.Invoke(awarded);
-        yield return new WaitForSeconds(0.9f);
+        yield return new WaitForSeconds(1.1f);
 
-        // The others reveal what they would have given, dimmed.
+        // The others burst open together and show what they would have given, a little smaller.
         for (int i = 0; i < pickItems.Count; i++)
         {
             if (i == pickedIndex || !pickItems[i]) continue;
-            pickItems[i].transform.DOKill();
+            Transform t = pickItems[i].transform;
+            t.DOKill();
             int other = options != null && options.Length > 0
                 ? options[UnityEngine.Random.Range(0, options.Length)]
                 : awarded;
-            pickItems[i].GetComponent<Image>().DOColor(new Color(0.45f, 0.45f, 0.45f, 1f), 0.25f);
-            RevealValue(pickItems[i], format(other), false);
-            yield return new WaitForSeconds(0.08f);
+            if (sparkles) sparkles.Burst(t.position, 8, 120f);
+            t.DOScale(0.82f, 0.3f).SetEase(Ease.OutQuad);
+            pickItems[i].GetComponent<Image>().DOColor(new Color(0.8f, 0.8f, 0.8f, 1f), 0.25f);
+            RevealValue(pickItems[i], "<color=#FFE23A>" + format(other) + "</color>", false);
         }
 
-        yield return new WaitForSeconds(1.4f);
+        yield return new WaitForSeconds(1.5f);
+    }
+
+    // Items shrink away one after another.
+    private IEnumerator ExitItems()
+    {
         foreach (Button item in pickItems)
-            if (item) item.transform.DOScale(0f, 0.2f).SetEase(Ease.InBack);
+        {
+            if (!item) continue;
+            item.transform.DOKill();
+            item.transform.DOScale(0f, 0.22f).SetEase(Ease.InBack);
+            yield return new WaitForSeconds(0.12f);
+        }
         yield return new WaitForSeconds(0.25f);
     }
 
@@ -247,8 +316,9 @@ public class GemstoneBonusUI : MonoBehaviour
     {
         TMP_Text text = ValueText(item);
         if (!text) return;
+        text.richText = true;
         text.text = value;
-        text.color = highlight ? Color.white : new Color(0.8f, 0.8f, 0.8f, 1f);
+        text.color = highlight ? Color.white : new Color(0.85f, 0.85f, 0.85f, 1f);
         text.gameObject.SetActive(true);
         text.transform.DOKill();
         text.transform.localScale = Vector3.zero;
@@ -361,8 +431,9 @@ public class GemstoneBonusUI : MonoBehaviour
         {
             boardGroup.gameObject.SetActive(true);
             boardGroup.DOKill();
-            boardGroup.localScale = Vector3.one * 0.2f;
-            boardGroup.DOScale(1f, 0.45f).SetEase(Ease.OutBack);
+            boardGroup.localScale = Vector3.one * 0.05f;
+            boardGroup.DOScale(baseBoardScale, 0.45f).SetEase(Ease.OutBack);
+            if (sparkles && withRays) sparkles.Burst(boardGroup.position, 18, 260f);
         }
     }
 
@@ -431,5 +502,6 @@ public class GemstoneBonusUI : MonoBehaviour
         if (freeGamesBackground) freeGamesBackground.SetActive(false);
         if (freeGamesHud) freeGamesHud.SetActive(false);
         if (dim) { var c = dim.color; c.a = 0f; dim.color = c; dim.gameObject.SetActive(false); }
+        if (fade) fade.gameObject.SetActive(false);
     }
 }

@@ -1,0 +1,1030 @@
+fileFormatVersion: 2
+guid: a80b5d49b11a1422c839ffe03e67fe8f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4970731119772195708
+    second: GemstoneWinBox_Sheet_0
+  - first:
+      213: -4252558313130814824
+    second: GemstoneWinBox_Sheet_1
+  - first:
+      213: -4869864226165458989
+    second: GemstoneWinBox_Sheet_2
+  - first:
+      213: -5862354701268624260
+    second: GemstoneWinBox_Sheet_3
+  - first:
+      213: 5042150533016485478
+    second: GemstoneWinBox_Sheet_4
+  - first:
+      213: -2755341694202184212
+    second: GemstoneWinBox_Sheet_5
+  - first:
+      213: -8686323334572612247
+    second: GemstoneWinBox_Sheet_6
+  - first:
+      213: 8245453971734054813
+    second: GemstoneWinBox_Sheet_7
+  - first:
+      213: 6830423307303650703
+    second: GemstoneWinBox_Sheet_8
+  - first:
+      213: -4893291802426921538
+    second: GemstoneWinBox_Sheet_9
+  - first:
+      213: -1709174895230930890
+    second: GemstoneWinBox_Sheet_10
+  - first:
+      213: -3909495247412291915
+    second: GemstoneWinBox_Sheet_11
+  - first:
+      213: 8660249999460656232
+    second: GemstoneWinBox_Sheet_12
+  - first:
+      213: 4264910407281443730
+    second: GemstoneWinBox_Sheet_13
+  - first:
+      213: 4627083832063385731
+    second: GemstoneWinBox_Sheet_14
+  - first:
+      213: -8627699522872078864
+    second: GemstoneWinBox_Sheet_15
+  - first:
+      213: 8437906220089997901
+    second: GemstoneWinBox_Sheet_16
+  - first:
+      213: 7164430612111025874
+    second: GemstoneWinBox_Sheet_17
+  - first:
+      213: -8341234414850276398
+    second: GemstoneWinBox_Sheet_18
+  - first:
+      213: 7615678161260746813
+    second: GemstoneWinBox_Sheet_19
+  - first:
+      213: -1909325390351414561
+    second: GemstoneWinBox_Sheet_20
+  - first:
+      213: 4118258167949682762
+    second: GemstoneWinBox_Sheet_21
+  - first:
+      213: -2887203625156247313
+    second: GemstoneWinBox_Sheet_22
+  - first:
+      213: -5127421666093081542
+    second: GemstoneWinBox_Sheet_23
+  - first:
+      213: -8571160416062447692
+    second: GemstoneWinBox_Sheet_24
+  - first:
+      213: 6143426973164018886
+    second: GemstoneWinBox_Sheet_25
+  - first:
+      213: -9176416347953844147
+    second: GemstoneWinBox_Sheet_26
+  - first:
+      213: 4025691470378419660
+    second: GemstoneWinBox_Sheet_27
+  - first:
+      213: 6664481452934272392
+    second: GemstoneWinBox_Sheet_28
+  - first:
+      213: 8639562394758563457
+    second: GemstoneWinBox_Sheet_29
+  - first:
+      213: 1246169870128862189
+    second: Slot winning_00000
+  - first:
+      213: 2887015031743900145
+    second: Slot winning_00001
+  - first:
+      213: -8151033100421254242
+    second: Slot winning_00002
+  - first:
+      213: 8534107663683516747
+    second: Slot winning_00003
+  - first:
+      213: 5017174660747327664
+    second: Slot winning_00004
+  - first:
+      213: -3886890433064593785
+    second: Slot winning_00005
+  - first:
+      213: -1364815697802637879
+    second: Slot winning_00006
+  - first:
+      213: -6206175718019400676
+    second: Slot winning_00007
+  - first:
+      213: -5196335887675136289
+    second: Slot winning_00008
+  - first:
+      213: -2935608097788056028
+    second: Slot winning_00009
+  - first:
+      213: 5963255141669520973
+    second: Slot winning_00010
+  - first:
+      213: -2638884131705687499
+    second: Slot winning_00011
+  - first:
+      213: 1267026415253807967
+    second: Slot winning_00012
+  - first:
+      213: 2030284556269195458
+    second: Slot winning_00013
+  - first:
+      213: -8436184108594113843
+    second: Slot winning_00014
+  - first:
+      213: -4663917803161553899
+    second: Slot winning_00015
+  - first:
+      213: 2403535258365112451
+    second: Slot winning_00016
+  - first:
+      213: 4393932394350986051
+    second: Slot winning_00017
+  - first:
+      213: -5239198420373344191
+    second: Slot winning_00018
+  - first:
+      213: -5096578097037695233
+    second: Slot winning_00019
+  - first:
+      213: 7465752042914807434
+    second: Slot winning_00020
+  - first:
+      213: 645929156085388746
+    second: Slot winning_00021
+  - first:
+      213: 9209791866902910039
+    second: Slot winning_00022
+  - first:
+      213: 2373055827968845105
+    second: Slot winning_00023
+  - first:
+      213: -8095466052277462647
+    second: Slot winning_00024
+  - first:
+      213: 6951812296898090311
+    second: Slot winning_00025
+  - first:
+      213: 7052260849589120165
+    second: Slot winning_00026
+  - first:
+      213: -3021347646070433493
+    second: Slot winning_00027
+  - first:
+      213: -1161150465446882999
+    second: Slot winning_00028
+  - first:
+      213: 7196996174441161394
+    second: Slot winning_00029
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Slot winning_00000
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1038
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de353d6f4e84b4110800000000000000
+      internalID: 1246169870128862189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00001
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1038
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f9ee4410ecb01820800000000000000
+      internalID: 2887015031743900145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00002
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 1038
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e93b0f8c496b1ee80800000000000000
+      internalID: -8151033100421254242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00003
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 1038
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b497bc854bd3f6670800000000000000
+      internalID: 8534107663683516747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00004
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 1038
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b87fe595c590a540800000000000000
+      internalID: 5017174660747327664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00005
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 832
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7861258aebdfe0ac0800000000000000
+      internalID: -3886890433064593785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00006
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 832
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cdc89c9a533f0de0800000000000000
+      internalID: -1364815697802637879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00007
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 832
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1c7cc1f01c3fd9a0800000000000000
+      internalID: -6206175718019400676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00008
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 832
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd66281aa08e2e7b0800000000000000
+      internalID: -5196335887675136289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00009
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 832
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42e25931dff9247d0800000000000000
+      internalID: -2935608097788056028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00010
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 626
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d46cb38e4fcb1c250800000000000000
+      internalID: 5963255141669520973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00011
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 626
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53274461ddcc06bd0800000000000000
+      internalID: -2638884131705687499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00012
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 626
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f536d3acfc1659110800000000000000
+      internalID: 1267026415253807967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00013
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 626
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c013690c050d2c10800000000000000
+      internalID: 2030284556269195458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00014
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 626
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc2d3730047acea80800000000000000
+      internalID: -8436184108594113843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00015
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 420
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5147fe0f77f664fb0800000000000000
+      internalID: -4663917803161553899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00016
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 420
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 380baff35921b5120800000000000000
+      internalID: 2403535258365112451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00017
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 420
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3434f5c8b326afc30800000000000000
+      internalID: 4393932394350986051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00018
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 420
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 140fbdd8bc0aa47b0800000000000000
+      internalID: -5239198420373344191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00019
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 420
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff6280c39315549b0800000000000000
+      internalID: -5096578097037695233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00020
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 214
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8e75138dedab9760800000000000000
+      internalID: 7465752042914807434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00021
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 214
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac5998a252dc6f800800000000000000
+      internalID: 645929156085388746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00022
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 214
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 754970a48e0cfcf70800000000000000
+      internalID: 9209791866902910039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00023
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 214
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 135e04ad3b9cee020800000000000000
+      internalID: 2373055827968845105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00024
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 214
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98994ce548027af80800000000000000
+      internalID: -8095466052277462647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00025
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 8
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7459dc5a37cc97060800000000000000
+      internalID: 6951812296898090311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00026
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 8
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ac6723d0e9aed160800000000000000
+      internalID: 7052260849589120165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00027
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 8
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b29520dd2540216d0800000000000000
+      internalID: -3021347646070433493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00028
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 8
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9415240cdc3c2efe0800000000000000
+      internalID: -1161150465446882999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot winning_00029
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 8
+        width: 230
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 30, y: 30, z: 30, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b2296ba3edd0e360800000000000000
+      internalID: 7196996174441161394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      GemstoneWinBox_Sheet_0: -4970731119772195708
+      GemstoneWinBox_Sheet_1: -4252558313130814824
+      GemstoneWinBox_Sheet_10: -1709174895230930890
+      GemstoneWinBox_Sheet_11: -3909495247412291915
+      GemstoneWinBox_Sheet_12: 8660249999460656232
+      GemstoneWinBox_Sheet_13: 4264910407281443730
+      GemstoneWinBox_Sheet_14: 4627083832063385731
+      GemstoneWinBox_Sheet_15: -8627699522872078864
+      GemstoneWinBox_Sheet_16: 8437906220089997901
+      GemstoneWinBox_Sheet_17: 7164430612111025874
+      GemstoneWinBox_Sheet_18: -8341234414850276398
+      GemstoneWinBox_Sheet_19: 7615678161260746813
+      GemstoneWinBox_Sheet_2: -4869864226165458989
+      GemstoneWinBox_Sheet_20: -1909325390351414561
+      GemstoneWinBox_Sheet_21: 4118258167949682762
+      GemstoneWinBox_Sheet_22: -2887203625156247313
+      GemstoneWinBox_Sheet_23: -5127421666093081542
+      GemstoneWinBox_Sheet_24: -8571160416062447692
+      GemstoneWinBox_Sheet_25: 6143426973164018886
+      GemstoneWinBox_Sheet_26: -9176416347953844147
+      GemstoneWinBox_Sheet_27: 4025691470378419660
+      GemstoneWinBox_Sheet_28: 6664481452934272392
+      GemstoneWinBox_Sheet_29: 8639562394758563457
+      GemstoneWinBox_Sheet_3: -5862354701268624260
+      GemstoneWinBox_Sheet_4: 5042150533016485478
+      GemstoneWinBox_Sheet_5: -2755341694202184212
+      GemstoneWinBox_Sheet_6: -8686323334572612247
+      GemstoneWinBox_Sheet_7: 8245453971734054813
+      GemstoneWinBox_Sheet_8: 6830423307303650703
+      GemstoneWinBox_Sheet_9: -4893291802426921538
+      Slot winning_00000: 1246169870128862189
+      Slot winning_00001: 2887015031743900145
+      Slot winning_00002: -8151033100421254242
+      Slot winning_00003: 8534107663683516747
+      Slot winning_00004: 5017174660747327664
+      Slot winning_00005: -3886890433064593785
+      Slot winning_00006: -1364815697802637879
+      Slot winning_00007: -6206175718019400676
+      Slot winning_00008: -5196335887675136289
+      Slot winning_00009: -2935608097788056028
+      Slot winning_00010: 5963255141669520973
+      Slot winning_00011: -2638884131705687499
+      Slot winning_00012: 1267026415253807967
+      Slot winning_00013: 2030284556269195458
+      Slot winning_00014: -8436184108594113843
+      Slot winning_00015: -4663917803161553899
+      Slot winning_00016: 2403535258365112451
+      Slot winning_00017: 4393932394350986051
+      Slot winning_00018: -5239198420373344191
+      Slot winning_00019: -5096578097037695233
+      Slot winning_00020: 7465752042914807434
+      Slot winning_00021: 645929156085388746
+      Slot winning_00022: 9209791866902910039
+      Slot winning_00023: 2373055827968845105
+      Slot winning_00024: -8095466052277462647
+      Slot winning_00025: 6951812296898090311
+      Slot winning_00026: 7052260849589120165
+      Slot winning_00027: -3021347646070433493
+      Slot winning_00028: -1161150465446882999
+      Slot winning_00029: 7196996174441161394
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

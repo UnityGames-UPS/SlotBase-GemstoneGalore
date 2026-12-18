@@ -135,27 +135,24 @@ public class OCController : MonoBehaviour
             canvasScaler.referenceResolution = targetRefRes;
         }
 
-        // 4. Full-screen containers (BG). They are stretched to the screen in the Inspector.
-        //    Only desktop portrait needs a fixed 1920x1080 size, because the whole UI is rotated there.
-        bool isDesktopPortrait = mode == OrientationChange.OrientationMode.DesktopPortrait;
+        // 4. Resize Target RectTransforms
+        Vector2 targetSize = isMobilePortrait ? portraitResizedObjectSize : landscapeResizedObjectSize;
         if (resizedObjects != null)
         {
             foreach (var rect in resizedObjects)
             {
-                if (rect == null) continue;
-                rect.DOKill();
-                if (isDesktopPortrait)
+                if (rect != null)
                 {
-                    rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
-                    rect.sizeDelta = landscapeResizedObjectSize;
+                    if (transitionDuration > 0)
+                    {
+                        Tween t = rect.DOSizeDelta(targetSize, transitionDuration).SetEase(Ease.OutCubic);
+                        activeTweens.Add(t);
+                    }
+                    else
+                    {
+                        rect.sizeDelta = targetSize;
+                    }
                 }
-                else
-                {
-                    rect.anchorMin = Vector2.zero;
-                    rect.anchorMax = Vector2.one;
-                    rect.sizeDelta = Vector2.zero;
-                }
-                rect.anchoredPosition = Vector2.zero;
             }
         }
 

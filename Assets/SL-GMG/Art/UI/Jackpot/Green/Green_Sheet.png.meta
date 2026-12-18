@@ -1,0 +1,1180 @@
+fileFormatVersion: 2
+guid: 6e02c0af978ca48cba34a9870a13aac8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4312691180846042290
+    second: Green_Sheet_0
+  - first:
+      213: 3375300421803619635
+    second: Green_Sheet_1
+  - first:
+      213: -7234080999753464162
+    second: Green_Sheet_2
+  - first:
+      213: 7251353313142030068
+    second: Green_Sheet_3
+  - first:
+      213: 8208249207909465101
+    second: Green_Sheet_4
+  - first:
+      213: 6012939320015918270
+    second: Green_Sheet_5
+  - first:
+      213: 6566243533292996507
+    second: Green_Sheet_6
+  - first:
+      213: 2191241069648790702
+    second: Green_Sheet_7
+  - first:
+      213: -8741048310013585669
+    second: Green_Sheet_8
+  - first:
+      213: 526687763056794915
+    second: Green_Sheet_9
+  - first:
+      213: -1742076012472621840
+    second: Green_Sheet_10
+  - first:
+      213: 3864604215920394259
+    second: Green_Sheet_11
+  - first:
+      213: -5125421763720178401
+    second: Green_Sheet_12
+  - first:
+      213: 190313357743802859
+    second: Green_Sheet_13
+  - first:
+      213: 6886079967967595892
+    second: Green_Sheet_14
+  - first:
+      213: 2052814046074113137
+    second: Green_Sheet_15
+  - first:
+      213: -3808468103697573870
+    second: Green_Sheet_16
+  - first:
+      213: -980363017175556979
+    second: Green_Sheet_17
+  - first:
+      213: -4226329438994800747
+    second: Green_Sheet_18
+  - first:
+      213: 4516052203804907224
+    second: Green_Sheet_19
+  - first:
+      213: 5431969351207593428
+    second: Green_Sheet_20
+  - first:
+      213: 4905263739235262851
+    second: Green_Sheet_21
+  - first:
+      213: 2859012673810793057
+    second: Green_Sheet_22
+  - first:
+      213: -8524403685071664961
+    second: Green_Sheet_23
+  - first:
+      213: 1847552826355069892
+    second: Green_Sheet_24
+  - first:
+      213: 4899985119636986370
+    second: Green_Sheet_25
+  - first:
+      213: -3063463690230370997
+    second: Green_Sheet_26
+  - first:
+      213: 2192588583007483867
+    second: Green_Sheet_27
+  - first:
+      213: 406139624759064761
+    second: Green_Sheet_28
+  - first:
+      213: 2851795919108759334
+    second: Green_Sheet_29
+  - first:
+      213: 4163314844278245396
+    second: Green_Sheet_30
+  - first:
+      213: -1438335064077615199
+    second: Green_Sheet_31
+  - first:
+      213: -116131011544251457
+    second: Green_Sheet_32
+  - first:
+      213: 8606927458678737925
+    second: Green_Sheet_33
+  - first:
+      213: -269342875332736390
+    second: Green_Sheet_34
+  - first:
+      213: 1887702044820378957
+    second: Green_Sheet_35
+  - first:
+      213: 5015950868999905510
+    second: Green_Sheet_36
+  - first:
+      213: 1847558929353772650
+    second: Green_Sheet_37
+  - first:
+      213: 3809615586105151054
+    second: Green_Sheet_38
+  - first:
+      213: 6178486599083627423
+    second: Green_Sheet_39
+  - first:
+      213: 164939197575639579
+    second: Green_Sheet_40
+  - first:
+      213: -7263610602520800921
+    second: Green_Sheet_41
+  - first:
+      213: 6416822598866086292
+    second: Green_Sheet_42
+  - first:
+      213: 5039839244579060726
+    second: Green_Sheet_43
+  - first:
+      213: -7553954335196516099
+    second: Green_Sheet_44
+  - first:
+      213: 2246644457841767822
+    second: Green_Sheet_45
+  - first:
+      213: -3607512476435145216
+    second: Green_Sheet_46
+  - first:
+      213: 5580856082065894330
+    second: Green_Sheet_47
+  - first:
+      213: -6766005211000132058
+    second: Green_Sheet_48
+  - first:
+      213: -1813365426798078520
+    second: Green_Sheet_49
+  - first:
+      213: 298366215122102168
+    second: Green_Sheet_50
+  - first:
+      213: -6969596487098921441
+    second: Green_Sheet_51
+  - first:
+      213: 1379812522177246074
+    second: Green_Sheet_52
+  - first:
+      213: 3380281961876027335
+    second: Green_Sheet_53
+  - first:
+      213: -8318088392085421281
+    second: Green_Sheet_54
+  - first:
+      213: -3622170325040439017
+    second: Green_Sheet_55
+  - first:
+      213: -224636506458872121
+    second: Green_Sheet_56
+  - first:
+      213: -4824583616273793728
+    second: Green_Sheet_57
+  - first:
+      213: -5382975182072804645
+    second: Green_Sheet_58
+  - first:
+      213: -1014034872652415887
+    second: Green_Sheet_59
+  - first:
+      213: -9065049693476515821
+    second: Green_Sheet_60
+  - first:
+      213: -2720180953452911590
+    second: Green_Sheet_61
+  - first:
+      213: 3970954921712969660
+    second: Green_Sheet_62
+  - first:
+      213: 1133729496339075013
+    second: Green_Sheet_63
+  - first:
+      213: 815397667177436102
+    second: Green_Sheet_64
+  - first:
+      213: -5621233763745789485
+    second: Green_Sheet_65
+  - first:
+      213: 4780339146234686119
+    second: Green_Sheet_66
+  - first:
+      213: -8523655594269782540
+    second: Green_Sheet_67
+  - first:
+      213: 7473225306469266472
+    second: Green_Sheet_68
+  - first:
+      213: -5646311832257767833
+    second: Green_Sheet_69
+  - first:
+      213: 2770378136369765367
+    second: Green_Sheet_70
+  - first:
+      213: -7695794392929344119
+    second: Green_Sheet_71
+  - first:
+      213: 8021198558541192935
+    second: Green_Sheet_72
+  - first:
+      213: 7574960995230795280
+    second: Green_Sheet_73
+  - first:
+      213: 2740196121059918724
+    second: Green_Sheet_74
+  - first:
+      213: 5433179489182509180
+    second: Green_Sheet_75
+  - first:
+      213: 7800048393294651118
+    second: Green_Sheet_76
+  - first:
+      213: 4422736413995300856
+    second: Green_Sheet_77
+  - first:
+      213: -6217227493601034691
+    second: Green_Sheet_78
+  - first:
+      213: -9041004759936436120
+    second: Green_Sheet_79
+  - first:
+      213: 4962378556075213707
+    second: Green_Sheet_80
+  - first:
+      213: 1532663933111975992
+    second: Green_Sheet_81
+  - first:
+      213: -1019901821246871498
+    second: Green_Sheet_82
+  - first:
+      213: -2785541676252700527
+    second: Green_Sheet_83
+  - first:
+      213: -4214124958639003797
+    second: Green_Sheet_84
+  - first:
+      213: -2736572798604455288
+    second: Green_Sheet_85
+  - first:
+      213: -5731587446599992954
+    second: Green_Sheet_86
+  - first:
+      213: 2663197345012019893
+    second: Green_Sheet_87
+  - first:
+      213: 5076901189565499443
+    second: Green_Sheet_88
+  - first:
+      213: 7781254643862619
+    second: Green_Sheet_89
+  - first:
+      213: 3988339243416378521
+    second: Green_Sheet_90
+  - first:
+      213: 4646996032177852742
+    second: Green_Sheet_91
+  - first:
+      213: -3569519538401050210
+    second: Green_Sheet_92
+  - first:
+      213: 3407834776119247185
+    second: Green_Sheet_93
+  - first:
+      213: 2561273484681348554
+    second: Green_Sheet_94
+  - first:
+      213: -6126293938118748263
+    second: Green_Sheet_95
+  - first:
+      213: 4446891391897061260
+    second: Green_Sheet_96
+  - first:
+      213: 6690364865357297910
+    second: Green_Sheet_97
+  - first:
+      213: -4144364981554206872
+    second: Green_Sheet_98
+  - first:
+      213: -4838519540615413085
+    second: Green_Sheet_99
+  - first:
+      213: 8658368950141136530
+    second: Green_tube_00000
+  - first:
+      213: 129290248148178693
+    second: Green_tube_00001
+  - first:
+      213: -6606128878754608818
+    second: Green_tube_00002
+  - first:
+      213: -2265431992627390706
+    second: Green_tube_00003
+  - first:
+      213: 5835290631083254209
+    second: Green_tube_00004
+  - first:
+      213: -4717810644000584624
+    second: Green_tube_00005
+  - first:
+      213: -5804806485491389421
+    second: Green_tube_00006
+  - first:
+      213: -5084617080286815008
+    second: Green_tube_00007
+  - first:
+      213: 491264305429776477
+    second: Green_tube_00008
+  - first:
+      213: -6689853236467585242
+    second: Green_tube_00009
+  - first:
+      213: -3177350667978386647
+    second: Green_tube_00010
+  - first:
+      213: -2050653316073253297
+    second: Green_tube_00011
+  - first:
+      213: -804171215103599249
+    second: Green_tube_00012
+  - first:
+      213: -1024609922938482769
+    second: Green_tube_00013
+  - first:
+      213: 4988686669746519598
+    second: Green_tube_00014
+  - first:
+      213: -7414606787247528875
+    second: Green_tube_00015
+  - first:
+      213: 4054128146568196908
+    second: Green_tube_00016
+  - first:
+      213: 3151520231367890815
+    second: Green_tube_00017
+  - first:
+      213: 774353033908891976
+    second: Green_tube_00018
+  - first:
+      213: 338997895944584462
+    second: Green_tube_00019
+  - first:
+      213: -5101969245142059443
+    second: Green_tube_00020
+  - first:
+      213: 508205799659476688
+    second: Green_tube_00021
+  - first:
+      213: -5090099854804930274
+    second: Green_tube_00022
+  - first:
+      213: -1985292566950960281
+    second: Green_tube_00023
+  - first:
+      213: 4532291585311828604
+    second: Green_tube_00024
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 3
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Green_tube_00000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1904
+        width: 575
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29e2f67afa4b82870800000000000000
+      internalID: 8658368950141136530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green_tube_00001
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 1904
+        width: 575
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5075bc1bbc45bc100800000000000000
+      internalID: 129290248148178693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green_tube_00002
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 1904
+        width: 575
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e49c16919c05254a0800000000000000
+      internalID: -6606128878754608818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green_tube_00003
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1666
+        width: 575
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0793a00b919f80e0800000000000000
+      internalID: -2265431992627390706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green_tube_00004
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 1666
+        width: 575
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c1e1ea89ed1bf050800000000000000
+      internalID: 5835290631083254209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green_tube_00005
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 1666
+        width: 575
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05cc9ce1738f68eb0800000000000000
+      internalID: -4717810644000584624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green_tube_00006
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1428
+        width: 575
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31ce662b14f217fa0800000000000000
+      internalID: -5804806485491389421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green_tube_00007
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 1428
+        width: 575
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ecde9674bfcf69b0800000000000000
+      internalID: -5084617080286815008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green_tube_00008
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 1428
+        width: 575
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5888ff684251d600800000000000000
+      internalID: 491264305429776477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green_tube_00009
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1190
+        width: 575
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62f2ad00dedd823a0800000000000000
+      internalID: -6689853236467585242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green_tube_00010
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 1190
+        width: 575
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9235c4cd668c7e3d0800000000000000
+      internalID: -3177350667978386647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green_tube_00011
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 1190
+        width: 575
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f461af18cad9a83e0800000000000000
+      internalID: -2050653316073253297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green_tube_00012
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 952
+        width: 575
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6dd7216a8207d4f0800000000000000
+      internalID: -804171215103599249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green_tube_00013
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 952
+        width: 575
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faf49e524bad7c1f0800000000000000
+      internalID: -1024609922938482769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green_tube_00014
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 952
+        width: 575
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2eb7fd48106b3540800000000000000
+      internalID: 4988686669746519598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green_tube_00015
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 714
+        width: 575
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55429e849660a1990800000000000000
+      internalID: -7414606787247528875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green_tube_00016
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 714
+        width: 575
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c233c12d118234830800000000000000
+      internalID: 4054128146568196908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green_tube_00017
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 714
+        width: 575
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f77d325f3f27cbb20800000000000000
+      internalID: 3151520231367890815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green_tube_00018
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 476
+        width: 575
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 841b2ec4bfd0fba00800000000000000
+      internalID: 774353033908891976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green_tube_00019
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 476
+        width: 575
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0db16f4acc54b400800000000000000
+      internalID: 338997895944584462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green_tube_00020
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 476
+        width: 575
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d46f650c00a2239b0800000000000000
+      internalID: -5101969245142059443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green_tube_00021
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 238
+        width: 575
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d61f717b728d0700800000000000000
+      internalID: 508205799659476688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green_tube_00022
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 238
+        width: 575
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e11b51b86255c59b0800000000000000
+      internalID: -5090099854804930274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green_tube_00023
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 238
+        width: 575
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7632aabcde2d274e0800000000000000
+      internalID: -1985292566950960281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green_tube_00024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 575
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7ae0090f2fe5ee30800000000000000
+      internalID: 4532291585311828604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Green_Sheet_0: -4312691180846042290
+      Green_Sheet_1: 3375300421803619635
+      Green_Sheet_10: -1742076012472621840
+      Green_Sheet_11: 3864604215920394259
+      Green_Sheet_12: -5125421763720178401
+      Green_Sheet_13: 190313357743802859
+      Green_Sheet_14: 6886079967967595892
+      Green_Sheet_15: 2052814046074113137
+      Green_Sheet_16: -3808468103697573870
+      Green_Sheet_17: -980363017175556979
+      Green_Sheet_18: -4226329438994800747
+      Green_Sheet_19: 4516052203804907224
+      Green_Sheet_2: -7234080999753464162
+      Green_Sheet_20: 5431969351207593428
+      Green_Sheet_21: 4905263739235262851
+      Green_Sheet_22: 2859012673810793057
+      Green_Sheet_23: -8524403685071664961
+      Green_Sheet_24: 1847552826355069892
+      Green_Sheet_25: 4899985119636986370
+      Green_Sheet_26: -3063463690230370997
+      Green_Sheet_27: 2192588583007483867
+      Green_Sheet_28: 406139624759064761
+      Green_Sheet_29: 2851795919108759334
+      Green_Sheet_3: 7251353313142030068
+      Green_Sheet_30: 4163314844278245396
+      Green_Sheet_31: -1438335064077615199
+      Green_Sheet_32: -116131011544251457
+      Green_Sheet_33: 8606927458678737925
+      Green_Sheet_34: -269342875332736390
+      Green_Sheet_35: 1887702044820378957
+      Green_Sheet_36: 5015950868999905510
+      Green_Sheet_37: 1847558929353772650
+      Green_Sheet_38: 3809615586105151054
+      Green_Sheet_39: 6178486599083627423
+      Green_Sheet_4: 8208249207909465101
+      Green_Sheet_40: 164939197575639579
+      Green_Sheet_41: -7263610602520800921
+      Green_Sheet_42: 6416822598866086292
+      Green_Sheet_43: 5039839244579060726
+      Green_Sheet_44: -7553954335196516099
+      Green_Sheet_45: 2246644457841767822
+      Green_Sheet_46: -3607512476435145216
+      Green_Sheet_47: 5580856082065894330
+      Green_Sheet_48: -6766005211000132058
+      Green_Sheet_49: -1813365426798078520
+      Green_Sheet_5: 6012939320015918270
+      Green_Sheet_50: 298366215122102168
+      Green_Sheet_51: -6969596487098921441
+      Green_Sheet_52: 1379812522177246074
+      Green_Sheet_53: 3380281961876027335
+      Green_Sheet_54: -8318088392085421281
+      Green_Sheet_55: -3622170325040439017
+      Green_Sheet_56: -224636506458872121
+      Green_Sheet_57: -4824583616273793728
+      Green_Sheet_58: -5382975182072804645
+      Green_Sheet_59: -1014034872652415887
+      Green_Sheet_6: 6566243533292996507
+      Green_Sheet_60: -9065049693476515821
+      Green_Sheet_61: -2720180953452911590
+      Green_Sheet_62: 3970954921712969660
+      Green_Sheet_63: 1133729496339075013
+      Green_Sheet_64: 815397667177436102
+      Green_Sheet_65: -5621233763745789485
+      Green_Sheet_66: 4780339146234686119
+      Green_Sheet_67: -8523655594269782540
+      Green_Sheet_68: 7473225306469266472
+      Green_Sheet_69: -5646311832257767833
+      Green_Sheet_7: 2191241069648790702
+      Green_Sheet_70: 2770378136369765367
+      Green_Sheet_71: -7695794392929344119
+      Green_Sheet_72: 8021198558541192935
+      Green_Sheet_73: 7574960995230795280
+      Green_Sheet_74: 2740196121059918724
+      Green_Sheet_75: 5433179489182509180
+      Green_Sheet_76: 7800048393294651118
+      Green_Sheet_77: 4422736413995300856
+      Green_Sheet_78: -6217227493601034691
+      Green_Sheet_79: -9041004759936436120
+      Green_Sheet_8: -8741048310013585669
+      Green_Sheet_80: 4962378556075213707
+      Green_Sheet_81: 1532663933111975992
+      Green_Sheet_82: -1019901821246871498
+      Green_Sheet_83: -2785541676252700527
+      Green_Sheet_84: -4214124958639003797
+      Green_Sheet_85: -2736572798604455288
+      Green_Sheet_86: -5731587446599992954
+      Green_Sheet_87: 2663197345012019893
+      Green_Sheet_88: 5076901189565499443
+      Green_Sheet_89: 7781254643862619
+      Green_Sheet_9: 526687763056794915
+      Green_Sheet_90: 3988339243416378521
+      Green_Sheet_91: 4646996032177852742
+      Green_Sheet_92: -3569519538401050210
+      Green_Sheet_93: 3407834776119247185
+      Green_Sheet_94: 2561273484681348554
+      Green_Sheet_95: -6126293938118748263
+      Green_Sheet_96: 4446891391897061260
+      Green_Sheet_97: 6690364865357297910
+      Green_Sheet_98: -4144364981554206872
+      Green_Sheet_99: -4838519540615413085
+      Green_tube_00000: 8658368950141136530
+      Green_tube_00001: 129290248148178693
+      Green_tube_00002: -6606128878754608818
+      Green_tube_00003: -2265431992627390706
+      Green_tube_00004: 5835290631083254209
+      Green_tube_00005: -4717810644000584624
+      Green_tube_00006: -5804806485491389421
+      Green_tube_00007: -5084617080286815008
+      Green_tube_00008: 491264305429776477
+      Green_tube_00009: -6689853236467585242
+      Green_tube_00010: -3177350667978386647
+      Green_tube_00011: -2050653316073253297
+      Green_tube_00012: -804171215103599249
+      Green_tube_00013: -1024609922938482769
+      Green_tube_00014: 4988686669746519598
+      Green_tube_00015: -7414606787247528875
+      Green_tube_00016: 4054128146568196908
+      Green_tube_00017: 3151520231367890815
+      Green_tube_00018: 774353033908891976
+      Green_tube_00019: 338997895944584462
+      Green_tube_00020: -5101969245142059443
+      Green_tube_00021: 508205799659476688
+      Green_tube_00022: -5090099854804930274
+      Green_tube_00023: -1985292566950960281
+      Green_tube_00024: 4532291585311828604
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
