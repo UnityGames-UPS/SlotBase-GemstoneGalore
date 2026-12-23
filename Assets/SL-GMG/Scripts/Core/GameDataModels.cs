@@ -53,6 +53,8 @@ public class ServerFeatures
     public USpinFeature uSpin;
     public MoneyBagFeature moneyBag;
     public FreeGamesFeature freeGames;
+    [JsonProperty("freespin")]
+    public GemstoneFreeSpinFeature gemstoneFreeSpins;
     public int betMultiplier;
     public int maxWinMultiplier;
     public int minWinMultiplier;
@@ -97,6 +99,19 @@ public class FreeGamesFeature
     public int extraWildCount;
     public int wildStackHeight;
     public int retriggerSpinsCount;
+}
+
+[Serializable]
+public class GemstoneFreeSpinFeature
+{
+    public bool isEnabled;
+    public int minMatch;
+    public string triggerSymbolName;
+    public int[] freeGameCountOptions;
+    public double[] freeGameCountProbs;
+    public int[] freeGameMultiplierOptions;
+    public double[] freeGameMultiplierProbs;
+    public int pickSlotCount;
 }
 
 [Serializable]
@@ -201,6 +216,29 @@ public class GemstoneFreeGame
 }
 
 [Serializable]
+public class ServerBonusPickResponse
+{
+    public string id;
+    public bool success;
+    public ServerPlayerBalance player;
+    public ServerBonusPickPayload payload;
+}
+
+[Serializable]
+public class ServerBonusPickPayload
+{
+    [JsonProperty("event")]
+    public string eventName;
+    public int selectedIndex = -1;
+    public int freeSpinCount;
+    public int freeGameMultiplier;
+    public int[] reveals;
+    public int? freeSpinsRemaining;
+    public string nextPhase;
+    public int? pickSlotCount;
+}
+
+[Serializable]
 public class GemstoneLineWin
 {
     public int line;               // 0-based payline index
@@ -223,6 +261,12 @@ public class ServerFreeGamesState
     public double? featureWin;
     public double? totalWin;
     public double multiplier = 1;
+    public string pickPhase;
+    public int pickSlotCount;
+    public int pickAwardedSpins;
+
+    [JsonIgnore]
+    public bool HasPendingPick => pickPhase == "gem" || pickPhase == "tnt";
 }
 
 [Serializable]
@@ -336,6 +380,10 @@ public class GameConfig
     public int scatterSymbolId = 1;
     public int initialFreeSpins = 8;
     public FreeGamesFeature freeGames;
+    public GemstoneFreeSpinFeature gemstoneFreeSpins;
+    public int bonusSymbolId = -1;
+    public int FreeGameTriggerSymbolId => bonusSymbolId >= 0 ? bonusSymbolId : scatterSymbolId;
+    public int FreeGameTriggerCount => gemstoneFreeSpins?.minMatch > 0 ? gemstoneFreeSpins.minMatch : 3;
 }
 
 [Serializable]
@@ -513,8 +561,10 @@ public static class InitDataConverter
             paylines = serverData.gameData.lines,
             availableBets = serverData.gameData.bets,
             symbols = new List<SymbolInfo>(),
-            initialFreeSpins = serverData.features?.freeGames?.spinsCount ?? 8,
-            freeGames = serverData.features?.freeGames
+            initialFreeSpins = serverData.features?.gemstoneFreeSpins != null
+                ? 0 : serverData.features?.freeGames?.spinsCount ?? 8,
+            freeGames = serverData.features?.freeGames,
+            gemstoneFreeSpins = serverData.features?.gemstoneFreeSpins
         };
 
         foreach (var serverSymbol in serverData.uiData.paylines.symbols)
@@ -544,6 +594,9 @@ public static class InitDataConverter
 
             if (isWild) config.wildSymbolId = symbolInfo.id;
             if (isScatter) config.scatterSymbolId = symbolInfo.id;
+            if (string.Equals(symbolName, config.gemstoneFreeSpins?.triggerSymbolName ?? "Bonus",
+                    StringComparison.OrdinalIgnoreCase))
+                config.bonusSymbolId = symbolInfo.id;
         }
 
         return config;
@@ -639,12 +692,18 @@ public static class InitDataConverter
     // Gemstone Galore: total games in the current free games session (first award + retriggers).
     private static int gemstoneSessionTotal;
 
+    internal static void SetGemstoneSessionTotal(int totalSpins)
+    {
+        gemstoneSessionTotal = Math.Max(0, totalSpins);
+    }
+
     // Maps the Gemstone "freeGame" block onto the free games state the game already understands.
     // Plain base-game spins return null, so the normal flow is unchanged.
     private static ServerFreeGamesState ConvertGemstoneFreeGame(GemstoneFreeGame g)
     {
-        bool retriggered = g.retriggered || (g.triggered && (g.isFreeSpin || gemstoneSessionTotal > 0));
-        bool triggered = g.triggered && !retriggered;
+        bool pendingPick = g.pickPhase == "gem" || g.pickPhase == "tnt";
+        bool retriggered = g.retriggered || ((g.triggered || pendingPick) && (g.isFreeSpin || gemstoneSessionTotal > 0));
+        bool triggered = (g.triggered || pendingPick) && !retriggered;
         bool inSession = triggered || retriggered || g.isFreeSpin || g.freeSpinsRemaining > 0;
         if (!inSession)
         {
@@ -658,25 +717,29 @@ public static class InitDataConverter
             if (awarded == 0) awarded = Math.Max(0, g.freeSpinsRemaining);
             gemstoneSessionTotal = awarded;
             UnityEngine.Debug.Log($"[FreeGames] Gemstone trigger: {JsonConvert.SerializeObject(g)}");
-            if (awarded == 0)
-                UnityEngine.Debug.LogError("[FreeGames] Server triggered free games but sent 0 games. It may expect a pick request first.");
+            if (pendingPick)
+                UnityEngine.Debug.Log($"[FreeGames] Awaiting {g.pickPhase} selection.");
+            else if (awarded == 0)
+                UnityEngine.Debug.LogError("[FreeGames] Server triggered free games but sent 0 games.");
         }
         else if (retriggered)
         {
-            gemstoneSessionTotal += awarded;
+            if (!pendingPick) gemstoneSessionTotal += awarded;
             UnityEngine.Debug.Log($"[FreeGames] Gemstone retrigger: {JsonConvert.SerializeObject(g)}");
         }
 
-        bool completed = g.isFreeSpin && g.freeSpinsRemaining <= 0 && !g.triggered;
+        bool completed = g.isFreeSpin && g.freeSpinsRemaining <= 0 && !g.triggered && !pendingPick && !retriggered;
         var state = new ServerFreeGamesState
         {
             triggered = triggered,
             retriggered = retriggered,
-            active = !completed && !triggered, // on the trigger spin the session has not started yet (picks come first)
+            active = !completed && !triggered && !pendingPick,
             isCompleted = completed,
             spinsRemaining = triggered ? Math.Max(g.freeSpinsRemaining, awarded) : Math.Max(0, g.freeSpinsRemaining),
             totalSpins = Math.Max(gemstoneSessionTotal, Math.Max(0, g.freeSpinsRemaining)),
-            multiplier = g.freeGameMultiplier > 0 ? g.freeGameMultiplier : 1
+            multiplier = g.freeGameMultiplier > 0 ? g.freeGameMultiplier : 1,
+            pickPhase = g.pickPhase,
+            pickSlotCount = g.pickSlotCount
         };
 
         if (completed) gemstoneSessionTotal = 0;

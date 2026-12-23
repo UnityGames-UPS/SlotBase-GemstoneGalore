@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 
 public class AudioManager : MonoBehaviour
@@ -34,7 +33,6 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioSource uiSource;
     [SerializeField] private AudioSource wheelSegmentSource;
     [SerializeField] private AudioSource reserveSource;
-    [SerializeField] private AudioSource anticipationSource;
 
     [Header("Audio Clips")]
     [SerializeField] private AudioClip clipGameMainBg;
@@ -44,19 +42,25 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip clipGeneralButtonClick;
     [SerializeField] private AudioClip clipPopupOpenClose;
     [SerializeField] private AudioClip clipAutoplayPanelOpen;
-    [SerializeField] private AudioClip clipFreeSpinBg;
     [SerializeField] private AudioClip clipSpinningReel;
     [SerializeField] private AudioClip clipNormalWin;
-    [SerializeField] private AudioClip clipWinLineSwitch;
     [SerializeField] private AudioClip clipReelStop;
     [SerializeField] private AudioClip clipScatterInReel;
-    [SerializeField] private AudioClip clipReelTension;
+    [SerializeField] private AudioClip clipBonusInReel;
+    [SerializeField] private AudioClip clipScatterWinning;
+    [SerializeField] private AudioClip clipAllBonusHit;
+    [SerializeField] private AudioClip clipBonusCongratulations;
+    [SerializeField] private AudioClip clipFreeGamesAwarded;
+    [SerializeField] private AudioClip clipPickGemstone;
+    [SerializeField] private AudioClip clipGemstonePopup;
+    [SerializeField] private AudioClip clipGemstoneFading;
+    [SerializeField] private AudioClip clipPickTnt;
+    [SerializeField] private AudioClip clipTntExplosion;
 
     private bool _musicEnabled = true;
     private bool _sfxEnabled   = true;
     private float _musicVolume = 0.5f;
     private float _sfxVolume   = 1.0f;
-    private Coroutine anticipationFadeCoroutine;
 
     internal bool MusicEnabled => _musicEnabled;
     internal bool SfxEnabled   => _sfxEnabled;
@@ -107,7 +111,6 @@ public class AudioManager : MonoBehaviour
         if (uiSource           != null) uiSource.volume           = v;
         if (wheelSegmentSource != null) wheelSegmentSource.volume = v;
         if (reserveSource      != null) reserveSource.volume      = v;
-        if (anticipationSource != null) anticipationSource.volume = v;
     }
 
     /// <summary>
@@ -129,15 +132,6 @@ public class AudioManager : MonoBehaviour
         {
             uiSource.PlayOneShot(clip);
         }
-    }
-
-    private void PlayLoop(AudioSource source, AudioClip clip)
-    {
-        if (source == null || clip == null) return;
-        source.clip   = clip;
-        source.loop   = true;
-        source.volume = _musicEnabled ? _musicVolume : 0f;
-        source.Play();
     }
 
     private void StopSource(AudioSource source)
@@ -216,22 +210,18 @@ public class AudioManager : MonoBehaviour
         PlayUISound(clipAutoplayPanelOpen != null ? clipAutoplayPanelOpen : clipPopupOpenClose);
     }
 
-    // 8. FreeSpin BG (loop while free spin)
-    internal void PlayFreeSpinBg()
-    {
-        if (clipFreeSpinBg == null) return;
-        PlayLoop(bgMusicSource, clipFreeSpinBg);
-    }
+    // 8. Continue the same background music throughout free games.
+    internal void PlayFreeSpinBg() => PlayBgMusic();
 
     // 9. Spinning Reel Loop
     internal void PlaySpinningReel()
     {
-        if (!_sfxEnabled || wheelSegmentSource == null || clipSpinningReel == null) return;
+        if (wheelSegmentSource == null || clipSpinningReel == null) return;
         if (wheelSegmentSource.isPlaying && wheelSegmentSource.clip == clipSpinningReel) return;
 
         wheelSegmentSource.clip = clipSpinningReel;
         wheelSegmentSource.loop = true;
-        wheelSegmentSource.volume = _sfxVolume;
+        wheelSegmentSource.volume = _sfxEnabled ? _sfxVolume : 0f;
         wheelSegmentSource.Play();
     }
 
@@ -249,91 +239,21 @@ public class AudioManager : MonoBehaviour
         PlayUISound(clipNormalWin);
     }
 
-    internal void PlayWinLineSwitch()
-    {
-        PlayUISound(clipWinLineSwitch);
-    }
+    // Reel landing sounds can finish after the spinning loop stops.
+    internal void PlayReelStop() => PlayUISound(clipReelStop);
+    internal void PlayScatterInReel() => PlayUISound(clipScatterInReel);
+    internal void PlayBonusInReel() => PlayUISound(clipBonusInReel);
 
-    // 11. Slot Reel Column Stop Sound
-    internal void PlayReelStop()
-    {
-        if (!_sfxEnabled || clipReelStop == null) return;
-
-        if (wheelSegmentSource != null)
-            wheelSegmentSource.PlayOneShot(clipReelStop);
-        else
-            PlayUISound(clipReelStop);
-    }
-
-    // 13. Scatter Present On A Landing Reel
-    internal void PlayScatterInReel()
-    {
-        PlayUISound(clipScatterInReel);
-    }
-
-    // 14. Scatter Anticipation / Reel Tension
-    internal void PlayReelTension()
-    {
-        StopReelTension();
-        if (!_sfxEnabled || anticipationSource == null || clipReelTension == null) return;
-
-        anticipationSource.clip = clipReelTension;
-        anticipationSource.loop = true;
-        anticipationSource.volume = _sfxVolume;
-        anticipationSource.Play();
-    }
-
-    internal void FadeOutReelTension(float duration)
-    {
-        if (anticipationSource == null || !anticipationSource.isPlaying) return;
-
-        if (anticipationFadeCoroutine != null)
-        {
-            StopCoroutine(anticipationFadeCoroutine);
-        }
-        anticipationFadeCoroutine = StartCoroutine(FadeOutReelTensionRoutine(duration));
-    }
-
-    internal void StopReelTension()
-    {
-        if (anticipationFadeCoroutine != null)
-        {
-            StopCoroutine(anticipationFadeCoroutine);
-            anticipationFadeCoroutine = null;
-        }
-
-        if (anticipationSource == null) return;
-        anticipationSource.Stop();
-        anticipationSource.loop = false;
-        anticipationSource.clip = null;
-        anticipationSource.volume = _sfxEnabled ? _sfxVolume : 0f;
-    }
-
-    private IEnumerator FadeOutReelTensionRoutine(float duration)
-    {
-        float fadeDuration = Mathf.Max(0f, duration);
-        float startVolume = anticipationSource != null ? anticipationSource.volume : 0f;
-
-        if (fadeDuration > 0f)
-        {
-            float elapsed = 0f;
-            while (anticipationSource != null && elapsed < fadeDuration)
-            {
-                elapsed += Time.unscaledDeltaTime;
-                anticipationSource.volume = Mathf.Lerp(startVolume, 0f, elapsed / fadeDuration);
-                yield return null;
-            }
-        }
-
-        anticipationFadeCoroutine = null;
-        if (anticipationSource != null)
-        {
-            anticipationSource.Stop();
-            anticipationSource.loop = false;
-            anticipationSource.clip = null;
-            anticipationSource.volume = _sfxEnabled ? _sfxVolume : 0f;
-        }
-    }
+    // Free games trigger and bonus presentation sounds.
+    internal void PlayScatterWinning() => PlayUISound(clipScatterWinning);
+    internal void PlayAllBonusHit() => PlayUISound(clipAllBonusHit);
+    internal void PlayBonusCongratulations() => PlayUISound(clipBonusCongratulations);
+    internal void PlayFreeGamesAwarded() => PlayUISound(clipFreeGamesAwarded);
+    internal void PlayPickGemstone() => PlayUISound(clipPickGemstone);
+    internal void PlayGemstonePopup() => PlayUISound(clipGemstonePopup);
+    internal void PlayGemstoneFading() => PlayUISound(clipGemstoneFading);
+    internal void PlayPickTnt() => PlayUISound(clipPickTnt);
+    internal void PlayTntExplosion() => PlayUISound(clipTntExplosion);
 
     private bool isForceMuted = false;
 

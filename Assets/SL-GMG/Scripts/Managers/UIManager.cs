@@ -5,6 +5,7 @@ using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Text.RegularExpressions;
 using UnityEngine.EventSystems;
 
@@ -171,11 +172,13 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TMP_Text ruleSymbol7Text;
     [SerializeField] private TMP_Text ruleSymbol8Text;
     [SerializeField] private TMP_Text ruleSymbol9Text;
+    [SerializeField] private TMP_Text ruleWildText;
+    [SerializeField] private TMP_Text ruleGameRulesText;
+    [SerializeField] private TMP_Text ruleFreeGamesText;
 
-    // Gemstone Galore info page blocks (ruleSymbol0Text..ruleSymbol8Text):
-    // Red gem, Orange gem, Green gem, Blue gem, Hammer, A, K/Q (same pays), J, Scatter.
-    // Grouped symbols share a paytable, so each block uses its first symbol.
-    private static readonly int[] InfoPageMultiplierSymbolIds = { 4, 3, 2, 1, 0, 8, 7, 6, 5 }; // server ids: Pickaxe, Ace, King, Queen, Jack, Red, Orange, Green, Blue (live-game info layout)
+    // Match the existing Info Page text references to their server symbol IDs:
+    // Pickaxe, Ace, King, Queen, Jack, Red, Orange, Green, Blue.
+    private static readonly int[] InfoPageMultiplierSymbolIds = { 4, 3, 2, 1, 0, 8, 7, 6, 5 };
 
     [Header("Gemstone Free Games")]
     [Tooltip("Gemstone Galore bonus presentation (picks, free games mode, congratulations). Leave empty to use the base free games screens.")]
@@ -728,6 +731,7 @@ public class UIManager : MonoBehaviour
 
     internal void OnGameInitialized()
     {
+        if (gemstoneBonus != null) gemstoneBonus.Configure(gameManager.gameConfig.gemstoneFreeSpins);
         currentWinDisplayValue = 0;
         UpdateBetDisplay();
         UpdateBalanceDisplay();
@@ -1350,6 +1354,8 @@ public class UIManager : MonoBehaviour
 
     private void InitializeFreeGamesFeaturePanel()
     {
+        if (gemstoneBonus != null) return;
+
         bool hasAllReferences =
             freeGamesFeaturePanel != null &&
             freeGamesStartPanel != null &&
@@ -1434,7 +1440,14 @@ public class UIManager : MonoBehaviour
         SetBetControlsEnabled(false);
         CloseAutoPlayPanelImmediate();
 
-        if (freeGamesFeaturePanel == null)
+        bool pendingPick = gameManager.CurrentFreeGamesState?.HasPendingPick == true;
+        if (pendingPick && gemstoneBonus == null)
+        {
+            gameManager.ReportBonusSelectionError();
+            return;
+        }
+
+        if (freeGamesFeaturePanel == null && gemstoneBonus == null)
         {
             ShowUniversalWinPopup(WinPopupType.FreeSpinTrigger, 0, spinsAwarded, () =>
             {
@@ -1483,7 +1496,8 @@ public class UIManager : MonoBehaviour
         }
 
         SetFreeGamesPanelState(true, gemstoneBonus == null, false, false);
-        Debug.Log($"[FreeGames] Showing Start panel with {spinsAwarded} awarded spins.");
+        Debug.Log(pendingPick ? "[FreeGames] Showing gemstone selection."
+            : $"[FreeGames] Showing Start panel with {spinsAwarded} awarded spins.");
 
         // Keep Spin as a disabled status button during the announcement.
         // Mid reveals the Start button after the announcement finishes.
@@ -1495,8 +1509,9 @@ public class UIManager : MonoBehaviour
         UpdateBalanceDisplay();
         if (gemstoneBonus != null)
         {
-            gemstoneBonus.SetCounter(0, spinsAwarded);
-            gemstoneBonus.PlayIntro(spinsAwarded, CurrentFreeGamesMultiplier(), OnGemstoneIntroFinished);
+            gemstoneBonus.SetCounter(spinsAwarded, spinsAwarded);
+            gemstoneBonus.PlayIntro(spinsAwarded, CurrentFreeGamesMultiplier(), OnGemstoneIntroFinished,
+                pendingPick ? gameManager : null);
         }
         else
         {
@@ -1513,7 +1528,13 @@ public class UIManager : MonoBehaviour
     // Gemstone: after the Bonus Game board and the picks, show free games mode with START.
     private void OnGemstoneIntroFinished()
     {
-        if (!isFreeGamesFeatureActive || isFreeGamesEndScreenActive || pendingFreeSpins <= 0) return;
+        if (!isFreeGamesFeatureActive || isFreeGamesEndScreenActive ||
+            gameManager.CurrentFreeGamesState?.HasPendingPick == true) return;
+
+        pendingFreeSpins = gameManager.freeSpinsRemaining;
+        if (pendingFreeSpins <= 0) return;
+
+        totalFreeSpinsAwarded = gameManager.CurrentFreeGamesState?.totalSpins ?? totalFreeSpinsAwarded;
         ShowFreeGamesMidAwaitingStart();
     }
 
@@ -1521,7 +1542,14 @@ public class UIManager : MonoBehaviour
     {
         SetBetControlsEnabled(false);
 
-        if (freeGamesFeaturePanel == null)
+        bool pendingPick = gameManager.CurrentFreeGamesState?.HasPendingPick == true;
+        if (pendingPick && gemstoneBonus == null)
+        {
+            gameManager.ReportBonusSelectionError();
+            return;
+        }
+
+        if (freeGamesFeaturePanel == null && gemstoneBonus == null)
         {
             ShowUniversalWinPopup(WinPopupType.FreeSpinTrigger, 0, spinsAwarded, () =>
             {
@@ -1554,7 +1582,9 @@ public class UIManager : MonoBehaviour
         // Do not reveal the server's increased remaining count yet. It is
         // applied by ContinueFreeSpinsSequence after the player presses Start.
         UpdateBalanceDisplay();
-        if (gemstoneBonus != null)
+        if (pendingPick)
+            gemstoneBonus.PlayIntro(0, CurrentFreeGamesMultiplier(), OnGemstoneIntroFinished, gameManager);
+        else if (gemstoneBonus != null)
             gemstoneBonus.PlayRetrigger(spinsAwarded, OnGemstoneIntroFinished);
         else
             BeginFreeGamesStartAnnouncement();
@@ -1598,11 +1628,11 @@ public class UIManager : MonoBehaviour
             totalFreeSpinsAwarded = Mathf.Max(0,
                 gameManager.CurrentFreeGamesState?.totalSpins ?? pendingFreeSpins);
             initialFreeSpins = totalFreeSpinsAwarded;
-            UpdateFreeSpinCount(gameManager.freeSpinsUsed, totalFreeSpinsAwarded);
             double runningWin = GetRunningFreeGamesWin();
             UpdateWinDisplay(runningWin, GetWinDecimalPlaces(runningWin));
         }
 
+        UpdateFreeSpinCount(gameManager.freeSpinsUsed, totalFreeSpinsAwarded);
         UpdateFreeGamesActionButtonsVisibility();
         Debug.Log("[FreeGames] Mid panel ready. Waiting for START before requesting free games.");
     }
@@ -1612,7 +1642,7 @@ public class UIManager : MonoBehaviour
         if (!isFreeGamesFeatureActive ||
             isFreeGamesEndScreenActive ||
             !isFreeGamesAwaitingStartButton ||
-            pendingFreeSpins <= 0) return;
+            pendingFreeSpins <= 0 || gameManager.CurrentFreeGamesState?.HasPendingPick == true) return;
 
         if (playButtonSound)
             AudioManager.Instance?.PlayButton();
@@ -1666,10 +1696,9 @@ public class UIManager : MonoBehaviour
     internal void OnFreeSpinsEnded(double serverTotalRoundWin, int serverTotalSpinsUsed)
     {
         SetBetControlsEnabled(false);
-        initialFreeSpins = 0;
-        totalFreeSpinsAwarded = 0;
+        UpdateFreeSpinCount(serverTotalSpinsUsed, serverTotalSpinsUsed);
 
-        if (freeGamesFeaturePanel == null)
+        if (freeGamesFeaturePanel == null && gemstoneBonus == null)
         {
             ShowUniversalWinPopup(WinPopupType.FreeSpinComplete, serverTotalRoundWin, 0, () =>
             {
@@ -1722,14 +1751,19 @@ public class UIManager : MonoBehaviour
             ?? (freeSpinWin + freeGamesFeatureWin));
         double totalWin = System.Math.Max(0, state?.totalWin ?? (gameWin + featureWin));
         SetFreeGamesEndAmounts(0, 0, 0);
-        if (gemstoneBonus != null)
+        if (freeGamesAmountTween != null)
         {
-            // Congratulations board shows what the free games paid.
-            gemstoneBonus.ShowCongrats(featureWin, freeGamesAmountCountDuration * 3f,
-                winAmountSpriteAsset, OnFreeGamesTakeButtonClicked);
+            freeGamesAmountTween.Kill();
+            freeGamesAmountTween = null;
         }
 
-        if (freeGamesAmountTween != null) freeGamesAmountTween.Kill();
+        if (gemstoneBonus != null)
+        {
+            gemstoneBonus.ShowCongrats(totalWin, freeGamesAmountCountDuration * 3f,
+                winAmountSpriteAsset, OnFreeGamesTakeButtonClicked, CompleteFreeGamesSummary);
+            return;
+        }
+
         float amountDuration = Mathf.Max(0.01f, freeGamesAmountCountDuration);
 
         Sequence amounts = DOTween.Sequence();
@@ -1781,6 +1815,7 @@ public class UIManager : MonoBehaviour
     {
         if (!isFreeGamesEndScreenActive || !isFreeGamesAmountAnimationComplete) return;
 
+        isFreeGamesAmountAnimationComplete = false;
         AudioManager.Instance?.PlayTakeButton();
         if (freeGamesAmountTween != null)
         {
@@ -1795,14 +1830,23 @@ public class UIManager : MonoBehaviour
             freeGamesContinueButton.gameObject.SetActive(false);
         }
 
+        StartCoroutine(CloseFreeGamesEndScreen());
+    }
+
+    private IEnumerator CloseFreeGamesEndScreen()
+    {
+        if (gemstoneBonus != null)
+            yield return gemstoneBonus.CloseCongrats();
+
         isFreeGamesEndScreenActive = false;
         isFreeGamesFeatureActive = false;
-        isFreeGamesAmountAnimationComplete = false;
         isSpecialWinActive = false;
         isFreeGamesRetriggerStart = false;
         isFreeGamesAwaitingStartButton = false;
         freeGamesTriggerWin = 0;
         pendingFreeSpins = 0;
+        initialFreeSpins = 0;
+        totalFreeSpinsAwarded = 0;
         SetFreeGamesPanelState(false, false, false, false);
 
         // The server has already credited every free-game result. Reveal that
@@ -1851,6 +1895,8 @@ public class UIManager : MonoBehaviour
 
         // 2. Setup main slot UI state behind back film
         // Reset win display for base game after free spins end
+        initialFreeSpins = 0;
+        totalFreeSpinsAwarded = 0;
         UpdateWinDisplay(0);
 
         gameManager?.CompleteFreeSpinPresentation();
@@ -1884,7 +1930,7 @@ public class UIManager : MonoBehaviour
             : Mathf.Max(0, totalFreeSpinsAwarded - playedSpins);
         UpdateFreeGamesRemainingSprite(remaining);
         if (gemstoneBonus != null)
-            gemstoneBonus.SetCounter(Mathf.Max(0, totalFreeSpinsAwarded - remaining), totalFreeSpinsAwarded);
+            gemstoneBonus.SetCounter(remaining, totalFreeSpinsAwarded);
     }
 
     private void UpdateFreeGamesRemainingSprite(int remaining)
@@ -2147,75 +2193,100 @@ public class UIManager : MonoBehaviour
 
     private void UpdateGameRulesDynamicTexts()
     {
-        if (gameManager.gameConfig == null) return;
+        var config = gameManager?.gameConfig;
+        if (config == null) return;
 
         if (totalLineCountText != null)
-        {
-            totalLineCountText.text = gameManager.gameConfig.paylineCount.ToString();
-        }
+            totalLineCountText.text = config.paylineCount.ToString();
         if (totalLineCountTextPortrait != null)
-        {
-            totalLineCountTextPortrait.text = gameManager.gameConfig.paylineCount.ToString();
-        }
+            totalLineCountTextPortrait.text = config.paylineCount.ToString();
+
+        if (config.symbols == null) return;
 
         TMP_Text[] multiplierTexts = {
             ruleSymbol0Text, ruleSymbol1Text, ruleSymbol2Text, ruleSymbol3Text,
             ruleSymbol4Text, ruleSymbol5Text, ruleSymbol6Text, ruleSymbol7Text,
-            ruleSymbol8Text, ruleSymbol9Text
+            ruleSymbol8Text
         };
 
-        if (gameManager.gameConfig.symbols == null) return;
-
-        double betPerLine = gameManager.currentBetAmount > 0 ? gameManager.currentBetAmount : 1.0;
-        int multiplierBlockCount = Mathf.Min(InfoPageMultiplierSymbolIds.Length, multiplierTexts.Length);
-        for (int i = 0; i < multiplierBlockCount; i++)
+        for (int i = 0; i < multiplierTexts.Length; i++)
         {
             TMP_Text multiplierText = multiplierTexts[i];
             if (multiplierText == null) continue;
 
-            SymbolInfo symbol = gameManager.gameConfig.symbols.Find(
+            SymbolInfo symbol = config.symbols.Find(
                 candidate => candidate.id == InfoPageMultiplierSymbolIds[i]);
-
-            if (symbol == null || symbol.multipliers == null || symbol.multipliers.Count == 0)
-                continue;
-
-            // Paytable shows the payout for the current bet per line, so it follows bet changes.
-            multiplierText.text = ReplaceInfoPageMultiplierValues(
-                multiplierText.text,
-                symbol,
-                betPerLine);
+            multiplierText.text = FormatInfoPageMultipliers(symbol?.multipliers);
         }
+
+        SymbolInfo scatter = config.symbols.Find(symbol => symbol.isScatter);
+        if (ruleSymbol9Text != null)
+            ruleSymbol9Text.text = FormatInfoPageMultipliers(scatter?.scatterMultipliers, true);
+
+        SymbolInfo wild = config.symbols.Find(symbol => symbol.isWild);
+        UpdateWildRuleMultipliers(wild);
+        UpdateFreeGamesMultiplierRange(config.gemstoneFreeSpins?.freeGameMultiplierOptions);
     }
 
-    private static string ReplaceInfoPageMultiplierValues(
-        string formattedText, SymbolInfo symbol, double betPerLine)
+    private static string FormatInfoPageMultipliers(
+        IReadOnlyList<double> multipliers, bool isScatter = false)
     {
-        if (string.IsNullOrEmpty(formattedText) ||
-            symbol?.multipliers == null ||
-            symbol.multipliers.Count == 0)
-            return formattedText;
+        if (multipliers == null) return string.Empty;
 
-        return Regex.Replace(
-            formattedText,
-            @"(?m)^([ \t]*)([2-5])((?:[xX][ \t]+)|(?:<pos=[\d.]+%>))([-+]?(?:\d+(?:\.\d*)?|\.\d+))",
-            match =>
-            {
-                int matches = int.Parse(
-                    match.Groups[2].Value,
-                    CultureInfo.InvariantCulture);
+        var rows = new List<string>();
+        for (int i = multipliers.Count - 1; i >= 0; i--)
+        {
+            int matches = 6 - multipliers.Count + i;
+            string value = multipliers[i].ToString(
+                "0.################", CultureInfo.InvariantCulture);
 
-                int index = matches - symbol.minMatch;
-                if (index < 0 || index >= symbol.multipliers.Count)
-                    return match.Value;
+            rows.Add(isScatter
+                ? $"{matches}<pos=20%>TOTAL BET<pos=62%>x {value}"
+                : $"{matches} {value}");
+        }
 
-                string value = (symbol.multipliers[index] * betPerLine)
-                    .ToString("0.##", CultureInfo.InvariantCulture);
+        return string.Join("\n", rows);
+    }
 
-                return match.Groups[1].Value +
-                       match.Groups[2].Value +
-                       match.Groups[3].Value +
-                       value;
-            });
+    private void UpdateWildRuleMultipliers(SymbolInfo wild)
+    {
+        if (string.IsNullOrEmpty(wild?.description)) return;
+
+        Match lineMultiplier = Regex.Match(wild.description,
+            @"\bpays\s+(\d+(?:\.\d+)?)\s*x\b", RegexOptions.IgnoreCase);
+        if (!lineMultiplier.Success) return;
+
+        string multiplier = lineMultiplier.Groups[1].Value;
+        UpdateWildMultiplier(ruleWildText, multiplier);
+        UpdateWildMultiplier(ruleGameRulesText, multiplier);
+
+        Match freeGamesMultiplier = Regex.Match(wild.description,
+            @"\b(\d+(?:\.\d+)?)\s*x\s+in\s+free\s+games\b", RegexOptions.IgnoreCase);
+        UpdateWildMultiplier(ruleFreeGamesText,
+            freeGamesMultiplier.Success ? freeGamesMultiplier.Groups[1].Value : multiplier);
+    }
+
+    private static void UpdateWildMultiplier(TMP_Text text, string multiplier)
+    {
+        if (text == null || string.IsNullOrEmpty(multiplier)) return;
+
+        text.text = Regex.Replace(text.text,
+            @"(\bONE\s+OR\s+MORE\s+WILD\b[\s\S]*?)(\d+(?:\.\d+)?)(X\b)",
+            match => match.Groups[1].Value + multiplier + match.Groups[3].Value,
+            RegexOptions.IgnoreCase);
+    }
+
+    private void UpdateFreeGamesMultiplierRange(int[] options)
+    {
+        if (ruleFreeGamesText == null || options == null || options.Length == 0) return;
+
+        string minimum = options.Min().ToString(CultureInfo.InvariantCulture);
+        string maximum = options.Max().ToString(CultureInfo.InvariantCulture);
+        ruleFreeGamesText.text = Regex.Replace(ruleFreeGamesText.text,
+            @"(\bAWARD A MULTIPLIER FROM\s+)\d+(X\s+TO\s+)\d+(X\b)",
+            match => match.Groups[1].Value + minimum + match.Groups[2].Value +
+                     maximum + match.Groups[3].Value,
+            RegexOptions.IgnoreCase);
     }
 
     #endregion

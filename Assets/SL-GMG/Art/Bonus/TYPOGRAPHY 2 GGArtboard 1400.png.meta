@@ -1,0 +1,282 @@
+fileFormatVersion: 2
+guid: 963f3696166b44547b0b9e1c408f0726
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6678662810285807077
+    second: TYPOGRAPHY 2 GGArtboard 1400_0
+  - first:
+      213: 6335456647425714166
+    second: TYPOGRAPHY 2 GGArtboard 1400_1
+  - first:
+      213: -6980346526114331878
+    second: TYPOGRAPHY 2 GGArtboard 1400_2
+  - first:
+      213: -5073863824789532036
+    second: TYPOGRAPHY 2 GGArtboard 1400_3
+  - first:
+      213: -9090566638947410727
+    second: TYPOGRAPHY 2 GGArtboard 1400_4
+  - first:
+      213: -5195001983345429105
+    second: TYPOGRAPHY 2 GGArtboard 1400_5
+  - first:
+      213: -1856150440398256929
+    second: TYPOGRAPHY 2 GGArtboard 1400_6
+  - first:
+      213: 2015885889402412193
+    second: TYPOGRAPHY 2 GGArtboard 1400_7
+  - first:
+      213: -8507079165079497152
+    second: TYPOGRAPHY 2 GGArtboard 1400_8
+  - first:
+      213: 4245712002120327696
+    second: TYPOGRAPHY 2 GGArtboard 1400_9
+  - first:
+      213: -7984651438871309820
+    second: TYPOGRAPHY 2 GGArtboard 1400_10
+  - first:
+      213: -6285519498400113052
+    second: TYPOGRAPHY 2 GGArtboard 1400_11
+  - first:
+      213: -3980046738460670384
+    second: TYPOGRAPHY 2 GGArtboard 1400_12
+  - first:
+      213: -4798915815149501449
+    second: TYPOGRAPHY 2 GGArtboard 1400_13
+  - first:
+      213: -5328644226202193472
+    second: TYPOGRAPHY 2 GGArtboard 1400_14
+  - first:
+      213: -5311277358796096196
+    second: TYPOGRAPHY 2 GGArtboard 1400_15
+  - first:
+      213: -2675649072244446295
+    second: TYPOGRAPHY 2 GGArtboard 1400_16
+  - first:
+      213: 6322336818569740932
+    second: TYPOGRAPHY 2 GGArtboard 1400_17
+  - first:
+      213: -5460060188030531850
+    second: TYPOGRAPHY 2 GGArtboard 1400_18
+  - first:
+      213: -2725740371656742010
+    second: TYPOGRAPHY 2 GGArtboard 1400_19
+  - first:
+      213: 4916637202862219385
+    second: TYPOGRAPHY 2 GGArtboard 1400_20
+  - first:
+      213: 4109796607558628406
+    second: TYPOGRAPHY 2 GGArtboard 1400_21
+  - first:
+      213: -4744646234818743566
+    second: TYPOGRAPHY 2 GGArtboard 1400_22
+  - first:
+      213: 1327734261581131988
+    second: TYPOGRAPHY 2 GGArtboard 1400_23
+  - first:
+      213: -1986466004310487443
+    second: TYPOGRAPHY 2 GGArtboard 1400_24
+  - first:
+      213: -230679560929415183
+    second: TYPOGRAPHY 2 GGArtboard 1400_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TYPOGRAPHY 2 GGArtboard 1400_0
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 488
+        width: 777
+        height: 132
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e592bdd0706fac50800000000000000
+      internalID: 6678662810285807077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      TYPOGRAPHY 2 GGArtboard 1400_0: 6678662810285807077
+      TYPOGRAPHY 2 GGArtboard 1400_1: 6335456647425714166
+      TYPOGRAPHY 2 GGArtboard 1400_10: -7984651438871309820
+      TYPOGRAPHY 2 GGArtboard 1400_11: -6285519498400113052
+      TYPOGRAPHY 2 GGArtboard 1400_12: -3980046738460670384
+      TYPOGRAPHY 2 GGArtboard 1400_13: -4798915815149501449
+      TYPOGRAPHY 2 GGArtboard 1400_14: -5328644226202193472
+      TYPOGRAPHY 2 GGArtboard 1400_15: -5311277358796096196
+      TYPOGRAPHY 2 GGArtboard 1400_16: -2675649072244446295
+      TYPOGRAPHY 2 GGArtboard 1400_17: 6322336818569740932
+      TYPOGRAPHY 2 GGArtboard 1400_18: -5460060188030531850
+      TYPOGRAPHY 2 GGArtboard 1400_19: -2725740371656742010
+      TYPOGRAPHY 2 GGArtboard 1400_2: -6980346526114331878
+      TYPOGRAPHY 2 GGArtboard 1400_20: 4916637202862219385
+      TYPOGRAPHY 2 GGArtboard 1400_21: 4109796607558628406
+      TYPOGRAPHY 2 GGArtboard 1400_22: -4744646234818743566
+      TYPOGRAPHY 2 GGArtboard 1400_23: 1327734261581131988
+      TYPOGRAPHY 2 GGArtboard 1400_24: -1986466004310487443
+      TYPOGRAPHY 2 GGArtboard 1400_25: -230679560929415183
+      TYPOGRAPHY 2 GGArtboard 1400_3: -5073863824789532036
+      TYPOGRAPHY 2 GGArtboard 1400_4: -9090566638947410727
+      TYPOGRAPHY 2 GGArtboard 1400_5: -5195001983345429105
+      TYPOGRAPHY 2 GGArtboard 1400_6: -1856150440398256929
+      TYPOGRAPHY 2 GGArtboard 1400_7: 2015885889402412193
+      TYPOGRAPHY 2 GGArtboard 1400_8: -8507079165079497152
+      TYPOGRAPHY 2 GGArtboard 1400_9: 4245712002120327696
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

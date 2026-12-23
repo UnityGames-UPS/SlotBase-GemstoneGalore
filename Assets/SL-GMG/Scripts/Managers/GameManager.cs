@@ -64,6 +64,7 @@ public class GameManager : MonoBehaviour
     internal void OnInitDataReceived(GameConfig config, PlayerData player)
     {
         gameConfig = config;
+        InitDataConverter.SetGemstoneSessionTotal(0);
         playerData = player;
         currentBetIndex = playerData.currentBetIndex;
         UpdateBetAmount();
@@ -147,7 +148,8 @@ public class GameManager : MonoBehaviour
     
     internal void RequestSpin()
     {
-        if (waitingForFreeSpinStart) return;
+        if (waitingForFreeSpinStart || CurrentFreeGamesState?.HasPendingPick == true) return;
+        if (isInFreeSpins && freeSpinsRemaining <= 0) return;
         if (AreFreeSpinControlsLocked && !isInFreeSpins) return;
 
         // Spin pressed while the win is still being shown: end the presentation and go straight to the next spin.
@@ -229,9 +231,6 @@ public class GameManager : MonoBehaviour
             slotView.StartSpin();
         }
 
-#if UNITY_EDITOR
-        if (!TryEditorTestSpin())
-#endif
         socketManager.SendSpinRequest(currentBetIndex, isInFreeSpins);
 
         if (spinCoroutine != null)
@@ -265,6 +264,7 @@ public class GameManager : MonoBehaviour
         }
         else
         {
+            AudioManager.Instance?.StopSpinningReel();
             OnReelsStoppedComplete();
         }
     }
@@ -280,20 +280,17 @@ public class GameManager : MonoBehaviour
             };
         }
 
+        bool isFreeSpinTrigger = lastResult?.freeSpinData?.isTriggered == true;
+        if (lastResult != null && lastResult.winAmount > 0 && !isFreeSpinTrigger)
+            AudioManager.Instance?.PlayNormalWin();
+
         if (lastResult != null && lastResult.winAmount > 0 && lastResult.winLines != null && lastResult.winLines.Count > 0)
         {
-            bool isFreeSpinTrigger = lastResult.freeSpinData != null && lastResult.freeSpinData.isTriggered;
-
             currentState = GameState.ShowingWin;
             uiManager.OnSpinStopping(lastResult);
             uiManager.OnSpinCompleted(lastResult);
 
-            if (!isFreeSpinTrigger)
-            {
-                AudioManager.Instance?.PlayNormalWin();
-            }
-
-            if (slotView != null)
+            if (slotView != null && !isFreeSpinTrigger)
             {
                 slotView.ShowWinLineAnimation(lastResult.winLines, OnWinAnimationComplete);
             }
@@ -350,12 +347,15 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator DelayScatterTriggerResult()
     {
+        if (gameConfig != null && gameConfig.bonusSymbolId >= 0)
+            AudioManager.Instance?.PlayAllBonusHit();
+
         if (slotView != null)
         {
-            slotView.AnimateAllScatters(2);
+            yield return slotView.AnimateAllScatters(2, gameConfig?.FreeGameTriggerSymbolId);
         }
 
-        yield return new WaitForSeconds(2f);
+        AudioManager.Instance?.PlayScatterWinning();
         ProcessSpinResult();
     }
 
@@ -373,32 +373,12 @@ public class GameManager : MonoBehaviour
         ProcessSpinResult();
     }
 
-#if UNITY_EDITOR
-    // Editor only: the Gemstone > Test menu (Assets/Editor/GemstoneTestSpins.cs) can replace the
-    // next server result with a made-up one. Does nothing if that file is deleted.
-    private bool TryEditorTestSpin()
-    {
-        var testSpins = System.Type.GetType("GemstoneTestSpins, Assembly-CSharp-Editor");
-        var takePending = testSpins?.GetMethod("TakePending");
-        if (!(takePending?.Invoke(null, new object[] { isInFreeSpins, currentBetIndex }) is string json)) return false;
-        StartCoroutine(DeliverEditorTestResult(json));
-        return true;
-    }
-
-    private IEnumerator DeliverEditorTestResult(string json)
-    {
-        yield return new WaitForSeconds(0.6f);
-        var response = Newtonsoft.Json.JsonConvert.DeserializeObject<ServerSpinResponse>(json);
-        SpinResult result = InitDataConverter.ConvertServerResponseToSpinResult(response, playerData.balance, gameConfig);
-        result.playerData.currentBetIndex = currentBetIndex;
-        OnSpinResultReceived(result);
-    }
-#endif
-
     internal void OnSpinResultReceived(SpinResult result)
     {
         lastResult = result;
         CurrentFreeGamesState = result?.freeGames;
+        if (CurrentFreeGamesState?.HasPendingPick == true && CurrentFreeGamesState.pickSlotCount <= 0)
+            CurrentFreeGamesState.pickSlotCount = gameConfig.gemstoneFreeSpins?.pickSlotCount ?? 0;
 
         if (result?.freeSpinData != null && result.freeSpinData.isTriggered)
         {
@@ -414,6 +394,17 @@ public class GameManager : MonoBehaviour
     private void ApplyFreeGamesState(SpinResult result)
     {
         ServerFreeGamesState state = result.freeGames;
+
+        if (state?.HasPendingPick == true)
+        {
+            // The triggering free game has been played. The remaining count and
+            // additional award are finalized by the TNT response.
+            freeSpinsUsed++;
+            freeSpinsRemaining = result.serverSpinsRemaining;
+            totalFreeSpinWin = System.Math.Max(0, state.featureWin ?? state.totalWinCash
+                ?? (totalFreeSpinWin + result.winAmount));
+            return;
+        }
 
         if (state != null)
         {
@@ -462,7 +453,7 @@ public class GameManager : MonoBehaviour
             isInFreeSpins &&
             lastResult.freeSpinData != null &&
             lastResult.freeSpinData.isTriggered &&
-            lastResult.freeSpinData.spinsAwarded > 0;
+            (lastResult.freeSpinData.spinsAwarded > 0 || lastResult.freeGames?.HasPendingPick == true);
         int retriggeredSpins = isFreeSpinRetrigger
             ? lastResult.freeSpinData.spinsAwarded
             : 0;
@@ -557,7 +548,7 @@ public class GameManager : MonoBehaviour
     internal void SetSpinSpeed(SpinSpeed speed)
     {
         currentSpinSpeed = speed;
-        slotView?.OnSpinSpeedChanged(speed);
+        slotView?.OnSpinSpeedChanged();
     }
 
     #endregion
@@ -630,6 +621,88 @@ public class GameManager : MonoBehaviour
 
     #region Free Spins
 
+    internal IEnumerator RequestGemstonePick(string pickEvent, int index,
+        System.Action<ServerBonusPickPayload> onComplete)
+    {
+        ServerFreeGamesState state = CurrentFreeGamesState;
+        bool validPhase = (state?.pickPhase == "gem" && pickEvent == "gemPick") ||
+            (state?.pickPhase == "tnt" && pickEvent == "tntPick");
+        if (!isInFreeSpins || !waitingForFreeSpinStart || !validPhase ||
+            index < 0 || index >= state.pickSlotCount)
+        {
+            ReportBonusSelectionError();
+            onComplete(null);
+            yield break;
+        }
+
+        ServerBonusPickResponse response = null;
+        yield return socketManager.RequestBonusPick(pickEvent, index, result => response = result);
+        if (response == null)
+        {
+            onComplete(null);
+            yield break;
+        }
+
+        if (!ApplyBonusPick(response))
+        {
+            ReportBonusSelectionError();
+            onComplete(null);
+            yield break;
+        }
+
+        onComplete(response.payload);
+    }
+
+    internal void ReportBonusSelectionError()
+    {
+        Debug.LogError("[FreeGames] Invalid bonus selection state or result.");
+        popupManager?.ShowServerError("Unable to complete the bonus selection.");
+    }
+
+    private bool ApplyBonusPick(ServerBonusPickResponse response)
+    {
+        ServerFreeGamesState state = CurrentFreeGamesState;
+        ServerBonusPickPayload pick = response?.payload;
+        if (response?.success != true || state == null || pick == null ||
+            pick.reveals == null || pick.reveals.Length != state.pickSlotCount ||
+            pick.selectedIndex < 0 || pick.selectedIndex >= pick.reveals.Length)
+            return false;
+
+        int selectedValue = pick.reveals[pick.selectedIndex];
+        if (state.pickPhase == "gem" && pick.eventName == "gemPick" && pick.nextPhase == "tnt" &&
+            pick.freeSpinCount > 0 && selectedValue == pick.freeSpinCount &&
+            (!pick.pickSlotCount.HasValue || pick.pickSlotCount.Value > 0))
+        {
+            state.pickAwardedSpins = pick.freeSpinCount;
+            state.pickSlotCount = pick.pickSlotCount ?? state.pickSlotCount;
+            state.pickPhase = pick.nextPhase;
+        }
+        else if (state.pickPhase == "tnt" && pick.eventName == "tntPick" && pick.nextPhase == "none" &&
+            pick.freeSpinCount == state.pickAwardedSpins && pick.freeSpinCount > 0 &&
+            pick.freeSpinsRemaining.GetValueOrDefault() >= pick.freeSpinCount &&
+            pick.freeGameMultiplier > 0 && selectedValue == pick.freeGameMultiplier)
+        {
+            freeSpinsRemaining = pick.freeSpinsRemaining.Value;
+            totalFreeSpinsAwarded = freeSpinsUsed + freeSpinsRemaining;
+            state.spinsRemaining = freeSpinsRemaining;
+            state.totalSpins = totalFreeSpinsAwarded;
+            state.multiplier = pick.freeGameMultiplier;
+            state.pickPhase = pick.nextPhase;
+            state.active = true;
+            state.isCompleted = false;
+            InitDataConverter.SetGemstoneSessionTotal(totalFreeSpinsAwarded);
+        }
+        else
+        {
+            return false;
+        }
+
+        if (response.player?.balance is double balance)
+            playerData.balance = balance;
+
+        return true;
+    }
+
     private void StartFreeSpins(int spins)
     {
         isFreeSpinPresentationPending = true;
@@ -664,6 +737,8 @@ public class GameManager : MonoBehaviour
 
     internal void StartFirstFreeSpin()
     {
+        if (!isInFreeSpins || !waitingForFreeSpinStart || freeSpinsRemaining <= 0 ||
+            CurrentFreeGamesState?.HasPendingPick == true) return;
         waitingForFreeSpinStart = false;
 
         StartCoroutine(DelayBeforeFirstFreeSpin());
@@ -671,7 +746,8 @@ public class GameManager : MonoBehaviour
 
     internal void ContinueFreeSpinsAfterRetrigger()
     {
-        if (!isInFreeSpins || !waitingForFreeSpinStart) return;
+        if (!isInFreeSpins || !waitingForFreeSpinStart || freeSpinsRemaining <= 0 ||
+            CurrentFreeGamesState?.HasPendingPick == true) return;
 
         waitingForFreeSpinStart = false;
         currentState = GameState.Idle;
@@ -701,10 +777,7 @@ public class GameManager : MonoBehaviour
     private void EndFreeSpins(double totalRoundWin, int totalSpinsUsed)
     {
         isFreeSpinPresentationPending = true;
-        isInFreeSpins = false;
         freeSpinsRemaining = 0;
-        totalFreeSpinsAwarded = 0;
-        AudioManager.Instance?.PlayMainBg();
 
         uiManager.OnFreeSpinsEnded(totalRoundWin, totalSpinsUsed);
 
@@ -713,7 +786,14 @@ public class GameManager : MonoBehaviour
 
     internal void CompleteFreeSpinPresentation()
     {
+        isInFreeSpins = false;
+        waitingForFreeSpinStart = false;
+        freeSpinsRemaining = 0;
+        freeSpinsUsed = 0;
+        totalFreeSpinsAwarded = 0;
+        totalFreeSpinWin = 0;
         isFreeSpinPresentationPending = false;
+        AudioManager.Instance?.PlayMainBg();
     }
 
     #endregion

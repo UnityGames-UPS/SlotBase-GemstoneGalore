@@ -1,0 +1,650 @@
+fileFormatVersion: 2
+guid: 682f072dfee12854e8efed1d40695b81
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6159831707231267670
+    second: Colourful stars loop_00094_0
+  - first:
+      213: 6069863593249891174
+    second: Colourful stars loop_00094_1
+  - first:
+      213: -5446728168601085059
+    second: Colourful stars loop_00094_2
+  - first:
+      213: 1342571980470430546
+    second: Colourful stars loop_00094_3
+  - first:
+      213: -5708051330866495513
+    second: Colourful stars loop_00094_4
+  - first:
+      213: 1206478343725301035
+    second: Colourful stars loop_00094_5
+  - first:
+      213: 6800843001889987434
+    second: Colourful stars loop_00094_6
+  - first:
+      213: -1965199641916219065
+    second: Colourful stars loop_00094_7
+  - first:
+      213: -8791049908673709803
+    second: Colourful stars loop_00094_8
+  - first:
+      213: -338265814924439497
+    second: Colourful stars loop_00094_9
+  - first:
+      213: 4336610225313982510
+    second: Colourful stars loop_00094_10
+  - first:
+      213: -7437778884474104690
+    second: Colourful stars loop_00094_11
+  - first:
+      213: -8659408886237901674
+    second: Colourful stars loop_00094_12
+  - first:
+      213: 4679249299220350961
+    second: Colourful stars loop_00094_13
+  - first:
+      213: -2118685393536650072
+    second: Colourful stars loop_00094_14
+  - first:
+      213: 2268806774844614449
+    second: Colourful stars loop_00094_15
+  - first:
+      213: -425130300789240203
+    second: Colourful stars loop_00094_16
+  - first:
+      213: 3215317191743747629
+    second: Colourful stars loop_00094_17
+  - first:
+      213: -1174480401461897236
+    second: Colourful stars loop_00094_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 3
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Colourful stars loop_00094_0
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 1064
+        width: 53
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa4da4ec2b1e38aa0800000000000000
+      internalID: -6159831707231267670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful stars loop_00094_1
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 1105
+        width: 74
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6636cbe47cc7c3450800000000000000
+      internalID: 6069863593249891174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful stars loop_00094_2
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 1030
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7b1b62b6955964b0800000000000000
+      internalID: -5446728168601085059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful stars loop_00094_3
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 985
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25b255d5a16c1a210800000000000000
+      internalID: 1342571980470430546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful stars loop_00094_4
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 1028
+        width: 73
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7efb100ae8de8c0b0800000000000000
+      internalID: -5708051330866495513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful stars loop_00094_5
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 926
+        width: 62
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2db2f259a54eb010800000000000000
+      internalID: 1206478343725301035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful stars loop_00094_6
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 943
+        width: 77
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6b9ad48da2716e50800000000000000
+      internalID: 6800843001889987434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful stars loop_00094_7
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 334
+        width: 702
+        height: 567
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 741ebd676553ab4e0800000000000000
+      internalID: -1965199641916219065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful stars loop_00094_8
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 851
+        width: 106
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 519f5ce5faaeff580800000000000000
+      internalID: -8791049908673709803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful stars loop_00094_9
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 817
+        width: 141
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73055c5980d3e4bf0800000000000000
+      internalID: -338265814924439497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful stars loop_00094_10
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 684
+        width: 93
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e28aa29060cbe2c30800000000000000
+      internalID: 4336610225313982510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful stars loop_00094_11
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 739
+        width: 63
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e841509f283b7c890800000000000000
+      internalID: -7437778884474104690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful stars loop_00094_12
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 558
+        width: 68
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69ccdea5f7993d780800000000000000
+      internalID: -8659408886237901674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful stars loop_00094_13
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 621
+        width: 96
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f74687227800f040800000000000000
+      internalID: 4679249299220350961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful stars loop_00094_14
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 532
+        width: 68
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a4707f1cdae892e0800000000000000
+      internalID: -2118685393536650072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful stars loop_00094_15
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 285
+        width: 244
+        height: 206
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 137ec96bdbb6c7f10800000000000000
+      internalID: 2268806774844614449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful stars loop_00094_16
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 254
+        width: 76
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57ec33e6e32a91af0800000000000000
+      internalID: -425130300789240203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful stars loop_00094_17
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 305
+        width: 92
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d26b71e43f91f9c20800000000000000
+      internalID: 3215317191743747629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful stars loop_00094_18
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 162
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce7943b2c4863bfe0800000000000000
+      internalID: -1174480401461897236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Colourful stars loop_00094_0: -6159831707231267670
+      Colourful stars loop_00094_1: 6069863593249891174
+      Colourful stars loop_00094_10: 4336610225313982510
+      Colourful stars loop_00094_11: -7437778884474104690
+      Colourful stars loop_00094_12: -8659408886237901674
+      Colourful stars loop_00094_13: 4679249299220350961
+      Colourful stars loop_00094_14: -2118685393536650072
+      Colourful stars loop_00094_15: 2268806774844614449
+      Colourful stars loop_00094_16: -425130300789240203
+      Colourful stars loop_00094_17: 3215317191743747629
+      Colourful stars loop_00094_18: -1174480401461897236
+      Colourful stars loop_00094_2: -5446728168601085059
+      Colourful stars loop_00094_3: 1342571980470430546
+      Colourful stars loop_00094_4: -5708051330866495513
+      Colourful stars loop_00094_5: 1206478343725301035
+      Colourful stars loop_00094_6: 6800843001889987434
+      Colourful stars loop_00094_7: -1965199641916219065
+      Colourful stars loop_00094_8: -8791049908673709803
+      Colourful stars loop_00094_9: -338265814924439497
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

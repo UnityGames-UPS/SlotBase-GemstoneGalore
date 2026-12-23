@@ -142,7 +142,7 @@ MonoBehaviour:
       m_Height: 208
       m_HorizontalBearingX: -84.5
       m_HorizontalBearingY: 104
-      m_HorizontalAdvance: 169
+      m_HorizontalAdvance: 138.3
     m_GlyphRect:
       m_X: 294
       m_Y: 60
@@ -174,7 +174,7 @@ MonoBehaviour:
       m_Height: 226
       m_HorizontalBearingX: -73
       m_HorizontalBearingY: 113
-      m_HorizontalAdvance: 146
+      m_HorizontalAdvance: 155.9
     m_GlyphRect:
       m_X: 305
       m_Y: 721
@@ -190,7 +190,7 @@ MonoBehaviour:
       m_Height: 225
       m_HorizontalBearingX: -70.5
       m_HorizontalBearingY: 112.5
-      m_HorizontalAdvance: 141
+      m_HorizontalAdvance: 152.5
     m_GlyphRect:
       m_X: 551
       m_Y: 722
@@ -206,7 +206,7 @@ MonoBehaviour:
       m_Height: 212
       m_HorizontalBearingX: -90
       m_HorizontalBearingY: 106
-      m_HorizontalAdvance: 180
+      m_HorizontalAdvance: 146.3
     m_GlyphRect:
       m_X: 780
       m_Y: 725
@@ -302,7 +302,7 @@ MonoBehaviour:
       m_Height: 60
       m_HorizontalBearingX: -56.7
       m_HorizontalBearingY: -26
-      m_HorizontalAdvance: 59
+      m_HorizontalAdvance: 53
     m_GlyphRect:
       m_X: 592
       m_Y: 62

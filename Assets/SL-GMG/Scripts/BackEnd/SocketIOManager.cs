@@ -25,6 +25,10 @@ public class SocketIOManager : MonoBehaviour
   [SerializeField] private List<Button> buttons;
   private SocketManager socketManager;
   private Socket gameSocket;
+  private string pendingBonusEvent;
+  private int pendingBonusIndex;
+  private ServerBonusPickResponse pendingBonusResponse;
+  private bool bonusPickFailed;
 
   private string authToken;
   private string socketURL;
@@ -246,6 +250,7 @@ public class SocketIOManager : MonoBehaviour
     Debug.Log("[SocketIO] Disconnected");
 
     isConnected = false;
+    bonusPickFailed = true;
     StopPingRoutine();
 
     if (uiManager != null)
@@ -286,6 +291,7 @@ public class SocketIOManager : MonoBehaviour
   private void OnSocketError(Error err)
   {
     Debug.LogError($"[SocketIO] Error: {err.message}");
+    if (pendingBonusEvent != null) bonusPickFailed = true;
 
     if (!gameManager.isInitialized)
     {
@@ -358,7 +364,14 @@ public class SocketIOManager : MonoBehaviour
 
     try
     {
-      var serverResponse = JsonConvert.DeserializeObject<ServerSpinResponse>(jsonData);
+      var packet = Newtonsoft.Json.Linq.JObject.Parse(jsonData);
+      if (string.Equals(packet.Value<string>("id"), "bonusResult", StringComparison.OrdinalIgnoreCase))
+      {
+        OnBonusResultReceived(packet.ToObject<ServerBonusPickResponse>());
+        return;
+      }
+
+      var serverResponse = packet.ToObject<ServerSpinResponse>();
 
       if (serverResponse == null || !string.Equals(serverResponse.id, "ResultData", StringComparison.OrdinalIgnoreCase))
       {
@@ -604,6 +617,82 @@ public class SocketIOManager : MonoBehaviour
   #endregion
 
   #region Spin Request
+
+  internal IEnumerator RequestBonusPick(string pickEvent, int index, Action<ServerBonusPickResponse> onComplete)
+  {
+    if (!isConnected || gameSocket == null || pendingBonusEvent != null)
+    {
+      onComplete(null);
+      yield break;
+    }
+
+    pendingBonusEvent = pickEvent;
+    pendingBonusIndex = index;
+    pendingBonusResponse = null;
+    bonusPickFailed = false;
+
+    try
+    {
+      SendBonusPickRequest(pickEvent, index);
+    }
+    catch (Exception e)
+    {
+      bonusPickFailed = true;
+      Debug.LogError($"[SocketIO] Bonus request failed: {e.Message}");
+      popupManager?.ShowServerError("Failed to send the bonus selection.");
+    }
+
+    try
+    {
+      float deadline = Time.realtimeSinceStartup + 15f;
+      while (isConnected && !bonusPickFailed && pendingBonusResponse == null &&
+             Time.realtimeSinceStartup < deadline)
+      {
+        yield return null;
+      }
+
+      if (pendingBonusResponse == null && isConnected && !bonusPickFailed)
+      {
+        Debug.LogError("[SocketIO] Timed out waiting for bonus selection result.");
+        popupManager?.ShowServerError("The server did not confirm the bonus selection.");
+      }
+
+      onComplete(isConnected && !bonusPickFailed ? pendingBonusResponse : null);
+    }
+    finally
+    {
+      pendingBonusEvent = null;
+      pendingBonusResponse = null;
+      bonusPickFailed = false;
+    }
+  }
+
+  private void SendBonusPickRequest(string pickEvent, int index)
+  {
+    var request = new
+    {
+      type = "BONUS",
+      payload = new { @event = pickEvent, index }
+    };
+
+    string json = JsonConvert.SerializeObject(request);
+    Debug.Log($"[SocketIO] Bonus request: {json}");
+    gameSocket.Emit("request", json);
+  }
+
+  private void OnBonusResultReceived(ServerBonusPickResponse response)
+  {
+    if (pendingBonusEvent == null || pendingBonusResponse != null || bonusPickFailed) return;
+
+    if (response?.success == true &&
+        (response.payload?.eventName != pendingBonusEvent || response.payload.selectedIndex != pendingBonusIndex))
+    {
+      Debug.LogWarning("[SocketIO] Ignoring bonus result for a different selection.");
+      return;
+    }
+
+    pendingBonusResponse = response;
+  }
 
   internal void SendSpinRequest(int betIndex, bool isFreeSpin)
   {

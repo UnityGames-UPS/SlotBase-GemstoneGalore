@@ -20,6 +20,8 @@ public class ImageAnimation : MonoBehaviour
     
     public System.Action<int> onLoopComplete;
     private int currentLoopCount = 0;
+
+    public int CompletedLoopCount => currentLoopCount;
     
     [SerializeField] private bool StartOnAwake;
     [SerializeField] private bool StartonEnable;
@@ -34,6 +36,18 @@ public class ImageAnimation : MonoBehaviour
 
     public float AnimationSpeed = 5f;
     public float delayBetweenLoop;
+
+    [Header("Triggered Animation")]
+    public List<Sprite> triggeredTextureArray = new List<Sprite>();
+    public float triggeredAnimationSpeed = 5f;
+    public bool loopTriggeredAnimation = false;
+
+    private bool isTriggeredAnimation;
+    private int playbackVersion;
+    private int playbackLoopLimit;
+
+    private List<Sprite> ActiveFrames =>
+        isTriggeredAnimation ? triggeredTextureArray : textureArray;
 
     /// <summary>
     /// Makes one full pass through textureArray take the supplied duration,
@@ -60,7 +74,9 @@ public class ImageAnimation : MonoBehaviour
     {
         if (!HasAnimationFrames()) return;
 
-        CancelInvoke(nameof(AnimationProcess));
+        CancelAnimationProcess();
+        isTriggeredAnimation = false;
+        playbackLoopLimit = 0;
         currentLoopCount = 0;
         currentAnimationState = ImageState.PLAYING;
         SetSynchronizedTime(0f, 1f);
@@ -68,7 +84,7 @@ public class ImageAnimation : MonoBehaviour
 
     public void SetSynchronizedTime(float elapsedTime, float loopDuration)
     {
-        if (!HasAnimationFrames()) return;
+        if (isTriggeredAnimation || !HasAnimationFrames()) return;
 
         float safeLoopDuration = Mathf.Max(0.01f, loopDuration);
         float normalizedTime = Mathf.Repeat(Mathf.Max(0f, elapsedTime), safeLoopDuration) / safeLoopDuration;
@@ -80,7 +96,7 @@ public class ImageAnimation : MonoBehaviour
 
     public void EndSynchronizedPlayback()
     {
-        CancelInvoke(nameof(AnimationProcess));
+        CancelAnimationProcess();
         currentAnimationState = ImageState.NONE;
         currentLoopCount = 0;
     }
@@ -127,18 +143,32 @@ public class ImageAnimation : MonoBehaviour
 
     private void AnimationProcess()
     {
-        if (textureArray == null || textureArray.Count == 0) return;
+        List<Sprite> frames = ActiveFrames;
+
+        if (currentAnimationState != ImageState.PLAYING ||
+            frames == null || frames.Count == 0)
+            return;
 
         SetTextureOfIndex();
         indexOfTexture++;
 
-        if (indexOfTexture >= textureArray.Count)
+        if (indexOfTexture >= frames.Count)
         {
             indexOfTexture = 0;
             currentLoopCount++;
+
+            int version = playbackVersion;
             onLoopComplete?.Invoke(currentLoopCount);
-            
-            if (doLoopAnimation)
+
+            if (version != playbackVersion) return;
+
+            bool shouldLoop = playbackLoopLimit > 0
+                ? currentLoopCount < playbackLoopLimit
+                : isTriggeredAnimation
+                    ? loopTriggeredAnimation
+                    : doLoopAnimation;
+
+            if (shouldLoop)
             {
                 Invoke(nameof(AnimationProcess), delayBetweenAnimation + delayBetweenLoop);
             }
@@ -155,24 +185,53 @@ public class ImageAnimation : MonoBehaviour
 
     public void StartAnimation()
     {
-        if (textureArray == null || textureArray.Count == 0) return;
+        StartPlayback(false);
+    }
+
+    public void PlayTriggeredAnimation()
+    {
+        if (isActiveAndEnabled)
+            StartPlayback(true);
+    }
+
+    public void PlayAnimationLoops(int loopCount)
+    {
+        if (isActiveAndEnabled)
+            StartPlayback(false, Mathf.Max(1, loopCount));
+    }
+
+    private void StartPlayback(bool triggered, int loopLimit = 0)
+    {
+        List<Sprite> frames = triggered ? triggeredTextureArray : textureArray;
+        if (frames == null || frames.Count == 0) return;
 
         EnsureRenderer();
         if (rendererDelegate == null) return;
 
-        CancelInvoke(nameof(AnimationProcess));
-        indexOfTexture = 0;
+        CancelAnimationProcess();
+        isTriggeredAnimation = triggered;
+        playbackLoopLimit = loopLimit;
         currentLoopCount = 0;
         currentAnimationState = ImageState.PLAYING;
 
         RevertToInitialState();
 
-        delayBetweenAnimation = synchronizedLoopDuration > 0f
-            ? synchronizedLoopDuration / textureArray.Count
-            : idealFrameRate * (float)textureArray.Count / AnimationSpeed;
+        float speed = triggered
+            ? Mathf.Max(0.01f, triggeredAnimationSpeed)
+            : AnimationSpeed;
+
+        delayBetweenAnimation = !triggered && synchronizedLoopDuration > 0f
+            ? synchronizedLoopDuration / frames.Count
+            : idealFrameRate * frames.Count / speed;
         if (delayBetweenAnimation <= 0) delayBetweenAnimation = 0.05f;
 
         Invoke(nameof(AnimationProcess), delayBetweenAnimation);
+    }
+
+    private void CancelAnimationProcess()
+    {
+        CancelInvoke(nameof(AnimationProcess));
+        playbackVersion++;
     }
 
     public void PlayAnimation()
@@ -189,7 +248,7 @@ public class ImageAnimation : MonoBehaviour
     {
         if (currentAnimationState == ImageState.PLAYING)
         {
-            CancelInvoke(nameof(AnimationProcess));
+            CancelAnimationProcess();
             currentAnimationState = ImageState.PAUSED;
         }
     }
@@ -205,14 +264,11 @@ public class ImageAnimation : MonoBehaviour
 
     public void StopAnimation()
     {
-        if (currentAnimationState != ImageState.NONE)
+        if (currentAnimationState != ImageState.NONE || isTriggeredAnimation)
         {
-            EnsureRenderer();
-            if (rendererDelegate != null && textureArray != null && textureArray.Count > 0)
-            {
-                rendererDelegate.sprite = textureArray[0];
-            }
-            CancelInvoke(nameof(AnimationProcess));
+            CancelAnimationProcess();
+            isTriggeredAnimation = false;
+            RevertToInitialState();
             currentAnimationState = ImageState.NONE;
             currentLoopCount = 0;
         }
@@ -226,12 +282,13 @@ public class ImageAnimation : MonoBehaviour
 
     private void SetTextureOfIndex()
     {
-        if (textureArray == null || textureArray.Count == 0 || indexOfTexture < 0 || indexOfTexture >= textureArray.Count) return;
+        List<Sprite> frames = ActiveFrames;
+        if (frames == null || frames.Count == 0 || indexOfTexture < 0 || indexOfTexture >= frames.Count) return;
 
         EnsureRenderer();
         if (rendererDelegate != null)
         {
-            rendererDelegate.sprite = textureArray[indexOfTexture];
+            rendererDelegate.sprite = frames[indexOfTexture];
         }
     }
 }
