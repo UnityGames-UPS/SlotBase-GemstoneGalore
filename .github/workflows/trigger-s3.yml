@@ -12,6 +12,6 @@ jobs:
     secrets: inherit
     with:
       s3_bucket: unity.build-dev
-      s3_folder: SL-JOL
+      s3_folder: SL-GMG
       cloudfront_distribution_id: ERDVMYSDM278F
-      invalidate_paths: "/SL-JOL/*"
+      invalidate_paths: "/SL-GMG/*"
