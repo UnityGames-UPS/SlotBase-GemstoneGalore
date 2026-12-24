@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: ef610fd970c2aef4ab4a1b3c4e0172e9
+guid: 37259d099d36bef47ab0601f4cfa4a9c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1683335417628598087
-    second: Luminous Blue Cavern with Golden Ore_0
+      213: 1239564907327834160
+    second: new bg 4056x4056_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -139,13 +139,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Luminous Blue Cavern with Golden Ore_0
+      name: new bg 4056x4056_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1254
-        height: 1254
+        width: 4056
+        height: 4056
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -154,8 +154,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9b0e96a3b5793a8e0800000000000000
-      internalID: -1683335417628598087
+      spriteID: 038c05937b1d33110800000000000000
+      internalID: 1239564907327834160
       vertices: []
       indices: 
       edges: []
@@ -174,7 +174,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Luminous Blue Cavern with Golden Ore_0: -1683335417628598087
+      new bg 4056x4056_0: 1239564907327834160
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

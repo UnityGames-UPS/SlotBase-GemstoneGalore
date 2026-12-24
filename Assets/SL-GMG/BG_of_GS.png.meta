@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 30d8afb72a997fa448f1b7aa6cb67784
+guid: 85746a1f4ede6c84c9b596bab3bb9f48
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3320848969827766411
-    second: Mystic Crystal Cavern Railway_0
+      213: -2961990733622076641
+    second: BG_of_GS_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -139,13 +139,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Mystic Crystal Cavern Railway_0
+      name: BG_of_GS_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1254
-        height: 1254
+        width: 4056
+        height: 4056
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -154,8 +154,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b805e4f1b86061e20800000000000000
-      internalID: 3320848969827766411
+      spriteID: f1b157efe15e4e6d0800000000000000
+      internalID: -2961990733622076641
       vertices: []
       indices: 
       edges: []
@@ -174,7 +174,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Mystic Crystal Cavern Railway_0: 3320848969827766411
+      BG_of_GS_0: -2961990733622076641
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
