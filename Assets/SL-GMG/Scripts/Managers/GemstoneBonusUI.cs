@@ -40,7 +40,6 @@ public class GemstoneBonusUI : MonoBehaviour
     [SerializeField] private TMP_Text tableMultiplier;
     [SerializeField] private int[] freeGameOptions = { 4, 5, 6, 7 };
     [SerializeField] private int[] multiplierOptions = { 3, 4, 5, 6 };
-    [SerializeField, Min(1f)] private float autoPickSeconds = 8f;
     [Tooltip("Free spins / multiplier table. Hidden while the gemstones are picked, shown for the TNT pick.")]
     [SerializeField] private GameObject pickTable;
 
@@ -373,13 +372,10 @@ public class GemstoneBonusUI : MonoBehaviour
 
         for (int i = 0; i < slotCount; i++) items[i].interactable = true;
 
-        float waited = 0f;
-        while (pickedIndex < 0 && waited < autoPickSeconds)
+        while (pickedIndex < 0)
         {
-            waited += Time.deltaTime;
             yield return null;
         }
-        if (pickedIndex < 0) pickedIndex = UnityEngine.Random.Range(0, slotCount);
 
         foreach (Button item in items) if (item) item.interactable = false;
 

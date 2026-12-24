@@ -36696,7 +36696,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f521a04de7f494272a617b2719edd271, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SocketIOManager
-  testToken: ff469aaaab774c08a71fcb0908e1c03f
+  testToken: 5073af16058d4345897a8212aa35cc2c
   gameManager: {fileID: 1206269883}
   uiManager: {fileID: 885496184}
   popupManager: {fileID: 1363796882}
@@ -36712,7 +36712,7 @@ MonoBehaviour:
   - {fileID: 1390618900}
   - {fileID: 18037864}
   enablePingDebug: 0
-  focusTimeoutEnabled: 1
+  focusTimeoutEnabled: 0
 --- !u!4 &1236468291
 Transform:
   m_ObjectHideFlags: 0
@@ -36908,7 +36908,6 @@ MonoBehaviour:
   tableMultiplier: {fileID: 1541525779}
   freeGameOptions: 04000000050000000600000007000000
   multiplierOptions: 03000000040000000500000006000000
-  autoPickSeconds: 8
   pickTable: {fileID: 1681964128}
   fade: {fileID: 1263820019}
   glitter: {fileID: 1871223409}
